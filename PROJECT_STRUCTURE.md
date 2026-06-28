@@ -10,7 +10,8 @@ This project keeps the original source layout to remain compatible with the exis
 
 ## Core Control Modules
 
-- `PPO/PPO_clipped.py`: primary PPO implementation. Despite the legacy filename, this now contains the Transformer + Beta-distribution continuous PPO.
+- `PPO/ppo_beta_transformer.py`: primary Transformer + Beta-distribution continuous PPO implementation.
+- `PPO/PPO_clipped.py`: backward-compatible import wrapper for older scripts.
 - `SUMO_ENVIRONMENT/sumo_env_two_actions.py`: primary SUMO environment for MVSL control.
 - `SUMO_ENVIRONMENT/control_utils.py`: action mapping, congestion detection, and helper functions.
 - `SUMO_ENVIRONMENT/moving_bottleneck.py`: proactive CAV moving-bottleneck formation and fallback control logic.
@@ -25,13 +26,22 @@ This project keeps the original source layout to remain compatible with the exis
 ## Experiment Modules
 
 - `experiments/paper_experiments.py`: paper-derived experiment definitions.
+- `experiments/run_paper_experiments.py`: dry-run and evaluation runner for paper-style cases.
 - `evaluation/metrics.py`: experiment result aggregation and CSV writing.
 
 ## Comparison Algorithms
 
 - `Ddpg/`: DDPG comparison algorithm retained from the original project.
 - `TD3/`: TD3 comparison algorithm retained from the original project.
-- `PPO/NOVSL.py` and `SUMO_ENVIRONMENT/NO_VSL.py`: no-control baseline references.
+- `experiments/run_paper_experiments.py`: implements the current No VSL baseline by disabling MVSL control.
+
+## Legacy Files
+
+- `legacy/ppo/`: previous PPO variants and old feature-extractor prototypes.
+- `legacy/sumo_environment/`: previous SUMO environments and old route generators.
+- `legacy/scripts/`: one-off historical scripts retained for reference only.
+
+Files under `legacy/` are not current reproduction entry points.
 
 ## Naming Policy
 
@@ -39,6 +49,7 @@ The current folder names are kept to avoid breaking existing imports and PyCharm
 
 - `control_utils.py`
 - `create_lane_reduction_flow.py`
+- `ppo_beta_transformer.py`
 - `paper_experiments.py`
 - `run_paper_experiments.py`
 - `metrics.py`

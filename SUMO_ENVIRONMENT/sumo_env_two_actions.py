@@ -18,7 +18,6 @@ from numpy import float32
 from SUMO_ENVIRONMENT.moving_bottleneck import moving_bottleneck
 from SUMO_ENVIRONMENT.control_utils import CongestionDetector, map_mvsl_action
 # from draw_fd.curve_fit import process_data
-from rl_utilities.reward_functions import accu_density
 from simulation_utilities.road import *
 from simulation_utilities.setup import *
 from SUMO_ENVIRONMENT.calculate_index import *
@@ -32,6 +31,7 @@ class SumoEnv(Env):
     def __init__(self):
         self.wb = None
         self.ws = None
+        self.verbose = False
         # # 获取当前文件的绝对路径
         # current_file_path = os.path.abspath(__file__)
         #
@@ -88,7 +88,7 @@ class SumoEnv(Env):
 
         self.action_dim = len(self.action_space.sample())
         self.observation_dim = len(self.observation_space.sample())
-        print(self.observation_dim)
+        self._log(self.observation_dim)
         self.state = np.zeros(self.observation_dim)  # 三维 瓶颈区密度 刹车次数 是否拥堵
         self.formation_feature_start = self.observation_dim - self.formation_feature_dim
 
@@ -116,6 +116,7 @@ class SumoEnv(Env):
             "control_start_ratio": 0.0,
             "control_end_ratio": 0.0,
         }
+        self.last_reward_components = {}
 
         # 设置仿真的长度
         self.simulation_time = 3600  # 仿真时长 3600
@@ -161,6 +162,10 @@ class SumoEnv(Env):
         for i in range(len(all_segments)):
             self.cvs_seg_time.append([])
 
+    def _log(self, *args):
+        if self.verbose:
+            print(*args)
+
     def _configure_scenario_runtime(self):
         if self.scenario_name == "lane_reduction":
             self.detector_lane = ['13', '14', '15']
@@ -170,8 +175,6 @@ class SumoEnv(Env):
             self.bottleneck_metric_lanes = 3
             self.bottleneck_start_position = 1
             self.bottleneck_end_position = 296
-            self.reward_lane_ids = ['E4_0', 'E4_1', 'E4_2']
-            self.expected_lane_density = [self.density_cri, self.density_cri, self.density_cri]
             self.controlled_edge = 'E1'
             self.sumo_config_file = lane_reduction_filename
         else:
@@ -182,8 +185,6 @@ class SumoEnv(Env):
             self.bottleneck_metric_lanes = 6
             self.bottleneck_start_position = 1
             self.bottleneck_end_position = 141
-            self.reward_lane_ids = ['E4_0', 'E4_1']
-            self.expected_lane_density = [25.81, 27.45]
             self.controlled_edge = 'E1'
             self.sumo_config_file = filename
 
@@ -194,6 +195,51 @@ class SumoEnv(Env):
             return traci.lanearea.getLastStepOccupancy(detectors[index])
         except traci.TraCIException:
             return 0.0
+
+    def _compute_step_reward(
+        self,
+        density,
+        speed_mps,
+        average_ttc,
+        tit,
+        tet,
+        control_active,
+        formation_feedback,
+    ):
+        density_error = abs(float(density) - self.density_cri) / max(float(self.density_cri), 1.0)
+        density_reward = 1.0 - float(np.clip(density_error, 0.0, 1.5)) / 1.5
+
+        free_flow_speed_mps = self.vmax / 3.6
+        speed_reward = float(np.clip(speed_mps / max(free_flow_speed_mps, 1.0), 0.0, 1.0))
+
+        ttc_penalty = 0.0
+        if average_ttc > 0:
+            ttc_penalty = float(np.clip((3.0 - average_ttc) / 3.0, 0.0, 1.0))
+        exposure_penalty = float(np.clip((tit + tet) / 10.0, 0.0, 1.0))
+        safety_penalty = 0.5 * ttc_penalty + 0.5 * exposure_penalty
+
+        formation_reward = 0.0
+        control_cost = 0.0
+        if control_active:
+            formation_reward = 0.10 * formation_feedback["coverage_ratio"]
+            if formation_feedback["fallback_used"]:
+                formation_reward -= 0.05
+            control_cost = 0.03 * float(
+                np.clip((self.vmax - self.speed_limit) / max(self.vmax - self.minSpeed, 1), 0.0, 1.0)
+            )
+
+        reward = 0.45 * density_reward + 0.35 * speed_reward - 0.15 * safety_penalty
+        reward += formation_reward - control_cost
+
+        self.last_reward_components = {
+            "density_reward": density_reward,
+            "speed_reward": speed_reward,
+            "safety_penalty": safety_penalty,
+            "formation_reward": formation_reward,
+            "control_cost": control_cost,
+            "reward": reward,
+        }
+        return reward
 
     def _write_formation_feedback(self, mvsl_action, mv, control_active):
         coverage_ratio = float(np.clip(mv.coverage_ratio, 0.0, 1.0))
@@ -263,12 +309,12 @@ class SumoEnv(Env):
 
         mapped_value = mvsl_action.control_start_m
         end_value = mvsl_action.control_end_m
-        print(mapped_value,end_value)
-        print("==============准备的车辆限速值===========", speed_new, "目标搜索间隙:", mvsl_action.target_gap_m)
+        self._log(mapped_value, end_value)
+        self._log("==============准备的车辆限速值===========", speed_new, "目标搜索间隙:", mvsl_action.target_gap_m)
 
         mv = moving_bottleneck()
         mv.start_position = mapped_value
-        print("位置", mv.start_position)
+        self._log("位置", mv.start_position)
         mv.end_position = end_value
         mv.lane_number = self.control_lane
         mv.controlled_edge = self.controlled_edge
@@ -279,23 +325,6 @@ class SumoEnv(Env):
         self.flag = False
         for i in range(self.aggregation_time):
             traci.simulationStep()
-
-            # 获取每个车道的平均密度并计算奖励
-            reward_sum = 0
-            for i, lane in enumerate(self.reward_lane_ids):
-                avg_density = get_bottleneck_lane_avg_density(
-                    lane, self.bottleneck_start_position, self.bottleneck_end_position
-                )
-                reward_sum += accu_density(avg_density, self.expected_lane_density[i])
-
-            # 计算平均奖励
-            num_lanes = len(self.reward_lane_ids)
-            if num_lanes > 0:
-                average_reward = reward_sum / num_lanes
-            else:
-                average_reward = 0  # 避免除以零的情况
-
-            reward_sequence.append(average_reward)
 
             # print(get_bottleneck_lane_avg_density('E4_0', 1, 141), 25.81)
             # print(get_bottleneck_lane_avg_density('E4_1', 1, 141), 27.45)
@@ -327,9 +356,10 @@ class SumoEnv(Env):
             current_tit = compute_TIT(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position)
             self.TET += current_tet
             self.TIT += current_tit
-            bottleneck_avg_vehicle_TTC.append(
-                get_average_ttc(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position)
+            current_average_ttc = get_average_ttc(
+                self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position
             )
+            bottleneck_avg_vehicle_TTC.append(current_average_ttc)
             current_density = get_bottleneck_avg_density(
                 self.bottleneck_edge,
                 self.bottleneck_metric_lanes,
@@ -355,7 +385,7 @@ class SumoEnv(Env):
             if test and self.ws is not None:
                 new_data = [
                     current_density, current_speed,
-                    get_average_ttc(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position),
+                    current_average_ttc,
                     traci.lanearea.getJamLengthMeters(self.detector_lane[0]),
                     traci.lanearea.getJamLengthMeters(self.detector_lane[1]),
                     self.speed_limit,
@@ -374,7 +404,7 @@ class SumoEnv(Env):
                     writer = csv.writer(file)
                     # 将新的数据写入 CSV 文件的新行
                     writer.writerow(new_data)
-                print("新数据已添加到 CSV 文件中。")
+                self._log("新数据已添加到 CSV 文件中。")
             if test and self.ws is not None:
                 self.total_row_num += 1
                 self.ws.cell(row=self.total_row_num, column=2,
@@ -382,11 +412,7 @@ class SumoEnv(Env):
                 self.ws.cell(row=self.total_row_num, column=3,
                              value=current_speed)
                 self.ws.cell(row=self.total_row_num, column=4,
-                             value=get_average_ttc(
-                                 self.bottleneck_edge,
-                                 self.bottleneck_start_position,
-                                 self.bottleneck_end_position,
-                             ))
+                             value=current_average_ttc)
                 self.ws.cell(row=self.total_row_num, column=5,
                              value=traci.lanearea.getJamLengthMeters(self.detector_lane[0]))
                 self.ws.cell(row=self.total_row_num, column=6,
@@ -424,7 +450,7 @@ class SumoEnv(Env):
                 control_active = False
 
             if control_active:
-                print("当前路段出现拥堵--------------")
+                self._log("当前路段出现拥堵--------------")
                 flag = 1
                 mv.Exclusionjudgment(mvsl_action.target_gap_m)
 
@@ -438,7 +464,7 @@ class SumoEnv(Env):
                             traci.vehicle.setSpeed(vehicle_id, speed_new)
                             traci.vehicle.setLaneChangeMode(vehicle_id, 255)
                         else:
-                            print(f"Vehicle {vehicle_id} is not currently on the road.")
+                            self._log(f"Vehicle {vehicle_id} is not currently on the road.")
 
                 for veh_name in vehicles[:]:
                     try:
@@ -452,13 +478,18 @@ class SumoEnv(Env):
                         self.controlled_vehicles.discard(veh_name)
 
             formation_feedback = self._write_formation_feedback(mvsl_action, mv, control_active)
-            if control_active and reward_sequence:
-                formation_reward = 0.10 * formation_feedback["coverage_ratio"]
-                if formation_feedback["fallback_used"]:
-                    formation_reward -= 0.05
-                reward_sequence[-1] += formation_reward
+            step_reward = self._compute_step_reward(
+                density=current_density,
+                speed_mps=current_speed,
+                average_ttc=current_average_ttc,
+                tit=current_tit,
+                tet=current_tet,
+                control_active=control_active,
+                formation_feedback=formation_feedback,
+            )
+            reward_sequence.append(step_reward)
 
-            print(mv.controlled_position)
+            self._log(mv.controlled_position)
             for i in range(self.bottleneck_lane + self.ramp_lane + self.down_stream_lane + 1,
                            self.bottleneck_lane + self.ramp_lane + self.down_stream_lane + 1 + self.control_lane):
                 self.state[i] = mv.controlled_position[
@@ -553,6 +584,7 @@ class SumoEnv(Env):
             "control_start_m": mapped_value,
             "control_end_m": end_value,
             "formation_feedback": self.last_formation_feedback,
+            "reward_components": self.last_reward_components,
         }
 
         reward_value_array = np.sum(np.array(reward_sequence))
@@ -585,6 +617,7 @@ class SumoEnv(Env):
             "control_start_ratio": 0.0,
             "control_end_ratio": 0.0,
         }
+        self.last_reward_components = {}
         self.state[self.formation_feature_start:self.formation_feature_start + self.formation_feature_dim] = 0
         self.Depart_end = 10
         self.step_num = 1
@@ -624,7 +657,9 @@ class SumoEnv(Env):
 
     @classmethod
     def seed(cls, random_seed):
-        pass
+        random.seed(random_seed)
+        np.random.seed(random_seed)
+        return [random_seed]
 
     def close(self):
         traci.close(False)

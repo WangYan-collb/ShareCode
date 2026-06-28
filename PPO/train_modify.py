@@ -8,7 +8,7 @@ import torch
 import numpy as np
 
 import gym
-from PPO_clipped import *
+from ppo_beta_transformer import *
 from SUMO_ENVIRONMENT.sumo_env_two_actions import *
 
 
@@ -35,7 +35,7 @@ def plot_data(x_data, y_data, id):
 ################################### Training ###################################
 def train():
     print("============================================================================================")
-    times=400
+    times = 300
     ####### initialize environment hyperparameters ######
     env_name = "SUMO_ENVIRONMENT_NEW_plus"
 
@@ -60,26 +60,24 @@ def train():
     log_freq = max_ep_len * 2  # log avg reward in the interval (in num timesteps)
     save_model_freq = int(max_ep_len * times/10)  # save model frequency (in num timesteps)
 
-    action_std = 0.6  # starting std for action distribution (Multivariate Normal)
+    action_std = 1e-7  # kept for compatibility; Beta-PPO learns bounded exploration directly
 
     min_action_std = 0.01  # minimum action_std (stop decay after action_std <= min_action_std)
-    action_std_decay_rate = (action_std-min_action_std)/int(times-100)  # linearly decay action_std (action_std = action_std - action_std_decay_rate)
+    action_std_decay_rate = 0.0
     action_std_decay_freq = int(max_ep_len*3)  # action_std decay frequency (in num timesteps)
     #####################################################
 
     ## Note : print/log frequencies should be > than max_ep_len
 
     ################ PPO_weight hyperparameters ################
-    update_timestep = max_ep_len * 10 # update policy every n timesteps
-    K_epochs = 100  # update policy for K epochs in one PPO_weight update
+    update_timestep = 15 # paper setting: timesteps per PPO update
+    K_epochs = 80  # update policy for K epochs in one PPO_weight update
 
-    eps_clip = 0.1  # clip parameter for PPO_weight
-    gamma = 0.99  # discount factor
+    eps_clip = 0.2  # clip parameter for PPO_weight
+    gamma = 0.98  # discount factor
 
-    # lr_actor = 0.0002  # learning rate for actor network
-    # lr_critic = 0.001  # learning rate for critic network
-    lr_actor = 0.0001  # learning rate for actor network
-    lr_critic = 0.0005  # learning rate for critic network
+    lr_actor = 0.0002  # learning rate for actor network
+    lr_critic = 0.001  # learning rate for critic network
 
     random_seed = 0  # set random seed if required (0 = no random seed)
     #####################################################
@@ -193,7 +191,6 @@ def train():
     while time_step <= max_training_timesteps:
 
         state = env.reset()
-        print(state)
         # print(len(state))
         current_ep_reward = 0
         current_ep_reward_effiency = 0
@@ -211,13 +208,7 @@ def train():
         for t in range(1, max_ep_len + 1):
             # select action with policy
             action = ppo_agent.select_action(state)
-            print("所选的动作值为",action)
             state, reward,  done, _ = env.step(action,  'PPO_weight', False)
-            print(" =================",done)
-            print(" =================", state)
-
-            print(" =================", action)
-            print(" =================", reward)
 
             ppo_agent.buffer.rewards.append(reward)
             ppo_agent.buffer.is_terminals.append(done)
@@ -230,10 +221,6 @@ def train():
             # update PPO_weight agent
             if time_step % update_timestep == 0:
                 ppo_agent.update()
-
-            # if continuous action space; then decay action std of ouput action distribution
-            if has_continuous_action_space and time_step % action_std_decay_freq == 0:
-                ppo_agent.decay_action_std(action_std_decay_rate, min_action_std)
 
             # save model weights
             if time_step % save_model_freq == 0:

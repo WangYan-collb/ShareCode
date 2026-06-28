@@ -41,7 +41,7 @@ def configure_env(env, scenario):
 
 
 def load_agent(env, checkpoint):
-    from PPO_clipped import PPO
+    from ppo_beta_transformer import PPO
 
     state_dim = len(env.observation_space.sample())
     action_dim = len(env.action_space.sample())
@@ -84,8 +84,10 @@ def run_case(case, checkpoint, max_steps=None):
                 action = np.array([1.0, 0.5, 0.0, 1.0], dtype=np.float32)
                 env.disable_mvsl_control = True
             else:
+                if checkpoint is None:
+                    raise ValueError("A trained checkpoint is required for controlled evaluation cases.")
                 env.disable_mvsl_control = False
-                action = agent.select_action(state)
+                action = agent.select_action(state, deterministic=True, store=False)
             state, reward, done, info = env.step(action, case.control_method, True)
             rewards.append(float(reward))
             infos.append(info)

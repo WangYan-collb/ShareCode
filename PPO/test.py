@@ -10,7 +10,7 @@ import numpy as np
 import gym
 # import roboschool
 
-from PPO_clipped import PPO
+from ppo_beta_transformer import PPO
 from SUMO_ENVIRONMENT.sumo_env_two_actions import *
 
 
@@ -48,9 +48,9 @@ def test():
 
     K_epochs = 80               # update policy for K epochs
     eps_clip = 0.2              # clip parameter for PPO_weight
-    gamma = 0.99                # discount factor
+    gamma = 0.98                # discount factor
 
-    lr_actor = 0.0003           # learning rate for actor
+    lr_actor = 0.0002           # learning rate for actor
     lr_critic = 0.001           # learning rate for critic
 
     #####################################################
@@ -98,7 +98,7 @@ def test():
         ep_reward_safety=0
         for t in range(1, max_ep_len+1):
 
-            action = ppo_agent.select_action(state)
+            action = ppo_agent.select_action(state, deterministic=True, store=False)
             print("所选的动作值为", action)
             state, reward, done, _ = env.step(action, 'PPO', True)
 
@@ -113,7 +113,6 @@ def test():
             if done:
                 break
 
-        # clear Buffer_one
         ppo_agent.buffer.clear()
 
         test_running_reward +=  ep_reward

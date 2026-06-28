@@ -11,6 +11,9 @@ ShareCode/
   TD3/                     # TD3 comparison code
   SUMO_ENVIRONMENT/        # SUMO environment, MVSL logic, CAV bottleneck control
   configuration/           # SUMO network, route, detector, and config files
+  experiments/             # paper-style experiment definitions and runner
+  evaluation/              # result aggregation helpers
+  legacy/                  # historical scripts kept for reference only
   simulation_utilities/    # SUMO startup helpers
   get_configuration_path/  # Windows/PyCharm-safe config path resolution
   rl_utilities/            # reward functions
@@ -26,9 +29,30 @@ The PPO controller uses:
 - a Transformer encoder for traffic state sequences;
 - a Beta distribution policy for bounded continuous actions;
 - a critic head sharing the encoded traffic features;
-- PPO clipped policy updates.
+- PPO clipped policy updates with GAE.
 
 Beta-PPO replaces the old Gaussian-noise-and-clamp action logic. Each raw action is sampled directly in `[0, 1]`, which is more appropriate for bounded VSL control variables.
+
+The active implementation is:
+
+```text
+PPO/ppo_beta_transformer.py
+```
+
+`PPO/PPO_clipped.py` is kept only as a backward-compatible import wrapper.
+
+The default training hyperparameters follow the paper-style setup:
+
+- training episodes: `300`;
+- update interval: `15` DRL steps;
+- PPO epochs per update: `80`;
+- actor learning rate: `0.0002`;
+- critic learning rate: `0.001`;
+- discount factor: `0.98`;
+- GAE lambda: `0.95`;
+- clip epsilon: `0.2`;
+- entropy coefficient: `0.01`;
+- hidden dimension: `256`.
 
 ## Action Design
 
@@ -68,6 +92,19 @@ The environment returns control diagnostics in `info`:
 - `control_start_m`
 - `control_end_m`
 - `formation_feedback`
+- `reward_components`
+
+## Reward Design
+
+The reward is computed every SUMO simulation second and accumulated over one DRL aggregation step. It combines:
+
+- bottleneck density closeness to the critical density;
+- bottleneck average speed;
+- safety exposure from TTC/TET/TIT;
+- CAV formation quality when MVSL is active;
+- a small speed-control cost to avoid unnecessary aggressive limits.
+
+This keeps the learning objective aligned with the paper's evaluation logic: congestion relief, traffic efficiency, safety, and robust CAV moving-bottleneck construction.
 
 ## Windows And PyCharm Setup
 
@@ -129,6 +166,8 @@ The test script loads checkpoints from:
 outputs/PPO_preTrained/
 ```
 
+Testing uses deterministic Beta-policy mean actions and does not store evaluation samples in the PPO training buffer.
+
 ## Comparison Algorithms
 
 DDPG and TD3 are kept for comparison:
@@ -139,6 +178,8 @@ TD3/
 ```
 
 They are not deleted, but the recommended main research path is PPO with Transformer + Beta distribution.
+
+The current No VSL baseline is implemented in `experiments/run_paper_experiments.py` by setting `disable_mvsl_control=True`.
 
 ## Experiment Modules
 
@@ -191,3 +232,5 @@ cd configuration\lane_reduction
 ## Generated Files
 
 Generated logs, checkpoints, CSV files, Excel files, temporary SUMO outputs, plots, and IDE metadata are ignored by `.gitignore`. Keep source code and SUMO configuration files in the repository; keep training products under `outputs/`.
+
+Historical scripts and previous model/environment variants are kept under `legacy/` for reference. They are not current reproduction entry points.

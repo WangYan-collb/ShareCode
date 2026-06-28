@@ -25,7 +25,6 @@ def get_bottleneck_avg_density(edge_id, lane_number, start_position, end_positio
     density_num /= (end_position - start_position)  # veh/km/lane
     density_num /= lane_number
     density_num *= 1000
-    print("当前拥堵区域的平均密度为=================", density_num)
     return density_num
 
 
@@ -41,7 +40,6 @@ def get_bottleneck_lane_avg_density(lane_id, start_point, end_point):
         print("位置选择出现错误")
     density_num /= (end_point - start_point)  # veh/m
     density_num *=1000
-    print("当前控制区域1的平均密度为=================", density_num)
     return density_num
 
 #################################获取污染物排放量++=================================
@@ -93,10 +91,8 @@ def get_network_avg_speed():
         speed += float(traci.vehicle.getSpeed(All_Vehicles[cnt_Veh]))
     if len(All_Vehicles) == 0:
         speed = 0
-        print("当前路网中没有车辆")
     else:
         speed /= len(All_Vehicles)
-        print("当前整个路网的平均速度为{}m/s".format(speed))
     return speed
 
 
@@ -122,10 +118,7 @@ def get_travel_vehicle_id(uplane_detector):
     vehnicle_id_list = []
     for i in range(len(uplane_detector)):
         vehnicle_id_list.append(traci.inductionloop.getLastStepVehicleIDs(uplane_detector[i]))
-    if len(vehnicle_id_list) == 0:
-        print("上一时刻瓶颈区下游没有通过的车辆============")
     return vehnicle_id_list
-
 
 
 
