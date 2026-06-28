@@ -1,0 +1,10 @@
+<connections>
+    <connection from="E1" to="E4" fromLane="0" toLane="0"/>
+    <connection from="E1" to="E4" fromLane="1" toLane="1"/>
+    <connection from="E1" to="E4" fromLane="2" toLane="2"/>
+    <connection from="E1" to="E4" fromLane="3" toLane="2"/>
+    <connection from="E4" to="E6" fromLane="0" toLane="0"/>
+    <connection from="E4" to="E6" fromLane="1" toLane="1"/>
+    <connection from="E4" to="E6" fromLane="2" toLane="2"/>
+    <connection from="E4" to="E6" fromLane="2" toLane="3"/>
+</connections>

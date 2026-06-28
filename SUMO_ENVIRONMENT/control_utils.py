@@ -73,7 +73,7 @@ def map_mvsl_action(
     max_gap_m=100.0,
     min_control_start_m=300.0,
     max_control_end_m=1600.0,
-    min_control_length_m=300.0,
+    min_control_length_m=1200.0,
 ):
     if len(raw_action) < 4:
         raise ValueError("MVSL action must have 4 dimensions: speed, gap, start, end")

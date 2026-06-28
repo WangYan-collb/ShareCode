@@ -15,6 +15,12 @@ This project keeps the original source layout to remain compatible with the exis
 - `SUMO_ENVIRONMENT/control_utils.py`: action mapping, congestion detection, and helper functions.
 - `SUMO_ENVIRONMENT/moving_bottleneck.py`: proactive CAV moving-bottleneck formation and fallback control logic.
 - `SUMO_ENVIRONMENT/create_flow3.py`: mixed traffic route generation using the paper-style fleet composition.
+- `SUMO_ENVIRONMENT/create_lane_reduction_flow.py`: Scenario 2 mainline-only route generation for temporary lane reduction.
+
+## SUMO Configuration
+
+- `configuration/new_config/`: Scenario 1 M25 on-ramp merging network and route files.
+- `configuration/lane_reduction/`: Scenario 2 lane-reduction network, detectors, route placeholder, and netconvert source files.
 
 ## Experiment Modules
 
@@ -32,6 +38,7 @@ This project keeps the original source layout to remain compatible with the exis
 The current folder names are kept to avoid breaking existing imports and PyCharm configurations. New files use descriptive snake_case names:
 
 - `control_utils.py`
+- `create_lane_reduction_flow.py`
 - `paper_experiments.py`
 - `run_paper_experiments.py`
 - `metrics.py`

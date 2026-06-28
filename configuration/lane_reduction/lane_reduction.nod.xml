@@ -1,0 +1,6 @@
+<nodes>
+    <node id="J0" x="0.0" y="0.0" type="dead_end"/>
+    <node id="J1" x="1900.0" y="0.0" type="priority"/>
+    <node id="J2" x="2196.0" y="0.0" type="priority"/>
+    <node id="J3" x="2996.0" y="0.0" type="dead_end"/>
+</nodes>

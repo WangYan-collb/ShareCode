@@ -22,6 +22,7 @@ from rl_utilities.reward_functions import accu_density
 from simulation_utilities.road import *
 from simulation_utilities.setup import *
 from SUMO_ENVIRONMENT.calculate_index import *
+from SUMO_ENVIRONMENT.create_lane_reduction_flow import write_lane_reduction_trips
 from SUMO_ENVIRONMENT.create_flow3 import *
 from SUMO_ENVIRONMENT.get_flowinfo import *
 
@@ -156,8 +157,43 @@ class SumoEnv(Env):
         self.cav_penetration_range = (0.1, 0.8)
         self.main_flow_base = np.array([4000, 5000, 5500, 5000, 4500, 4000], dtype=float)
         self.ramp_flow_base = np.array([2450, 2500, 2750, 3000, 2500, 2000], dtype=float)
+        self._configure_scenario_runtime()
         for i in range(len(all_segments)):
             self.cvs_seg_time.append([])
+
+    def _configure_scenario_runtime(self):
+        if self.scenario_name == "lane_reduction":
+            self.detector_lane = ['13', '14', '15']
+            self.ramp_detector = []
+            self.down_stream_detector = ['19', '20', '21', '22']
+            self.bottleneck_edge = 'E4'
+            self.bottleneck_metric_lanes = 3
+            self.bottleneck_start_position = 1
+            self.bottleneck_end_position = 296
+            self.reward_lane_ids = ['E4_0', 'E4_1', 'E4_2']
+            self.expected_lane_density = [self.density_cri, self.density_cri, self.density_cri]
+            self.controlled_edge = 'E1'
+            self.sumo_config_file = lane_reduction_filename
+        else:
+            self.detector_lane = ['13', '14', '15', '16', '17']
+            self.ramp_detector = ['11']
+            self.down_stream_detector = ['19', '20', '21', '22']
+            self.bottleneck_edge = 'E4'
+            self.bottleneck_metric_lanes = 6
+            self.bottleneck_start_position = 1
+            self.bottleneck_end_position = 141
+            self.reward_lane_ids = ['E4_0', 'E4_1']
+            self.expected_lane_density = [25.81, 27.45]
+            self.controlled_edge = 'E1'
+            self.sumo_config_file = filename
+
+    def _safe_detector_occupancy(self, detectors, index):
+        if index >= len(detectors):
+            return 0.0
+        try:
+            return traci.lanearea.getLastStepOccupancy(detectors[index])
+        except traci.TraCIException:
+            return 0.0
 
     def _write_formation_feedback(self, mvsl_action, mv, control_active):
         coverage_ratio = float(np.clip(mv.coverage_ratio, 0.0, 1.0))
@@ -217,6 +253,7 @@ class SumoEnv(Env):
             done = False
 
 
+        self._configure_scenario_runtime()
         mvsl_action = map_mvsl_action(action, reference_speed_mps=self.last_reference_speed_mps)
         if self.fixed_target_gap_m is not None:
             mvsl_action.target_gap_m = float(self.fixed_target_gap_m)
@@ -233,8 +270,8 @@ class SumoEnv(Env):
         mv.start_position = mapped_value
         print("位置", mv.start_position)
         mv.end_position = end_value
-        mv.lane_number = 4
-        mv.controlled_edge = 'E1'
+        mv.lane_number = self.control_lane
+        mv.controlled_edge = self.controlled_edge
         mv.get_controlledarea_info()
         # print(mv.controlled_laneid)
 
@@ -243,17 +280,16 @@ class SumoEnv(Env):
         for i in range(self.aggregation_time):
             traci.simulationStep()
 
-            lane_group_E4 = ['E4_0', 'E4_1']  # 假设你有两个车道
-            expected_density = [25.81, 27.45]  # 对应每个车道的期望密度
-
             # 获取每个车道的平均密度并计算奖励
             reward_sum = 0
-            for i, lane in enumerate(lane_group_E4):
-                avg_density = get_bottleneck_lane_avg_density(lane, 1, 141)
-                reward_sum += accu_density(avg_density, expected_density[i])  # 使用索引选择期望密度
+            for i, lane in enumerate(self.reward_lane_ids):
+                avg_density = get_bottleneck_lane_avg_density(
+                    lane, self.bottleneck_start_position, self.bottleneck_end_position
+                )
+                reward_sum += accu_density(avg_density, self.expected_lane_density[i])
 
             # 计算平均奖励
-            num_lanes = len(lane_group_E4)
+            num_lanes = len(self.reward_lane_ids)
             if num_lanes > 0:
                 average_reward = reward_sum / num_lanes
             else:
@@ -268,23 +304,44 @@ class SumoEnv(Env):
             #     get_bottleneck_lane_avg_density('E4_1', 1, 141), 27.45)
             # reward_sequence.append( reward)
             # 性能指标参数
-            for i in range(self.bottleneck_lane-1):
-                self.state[i] = traci.lanearea.getLastStepOccupancy(self.detector_lane[i])
-            for i in range(self.bottleneck_lane-1, self.bottleneck_lane + self.ramp_lane-2):
-                self.state[i] = traci.lanearea.getLastStepOccupancy(self.ramp_detector[i - self.bottleneck_lane])
-            for i in range(self.bottleneck_lane + self.ramp_lane-2,
-                           self.bottleneck_lane + self.ramp_lane + self.down_stream_lane-2):
-                self.state[i] = traci.lanearea.getLastStepOccupancy(
-                    self.down_stream_detector[i - self.bottleneck_lane - self.ramp_lane])
+            for state_index in range(self.bottleneck_lane - 1):
+                self.state[state_index] = self._safe_detector_occupancy(self.detector_lane, state_index)
+            ramp_offset = self.bottleneck_lane - 1
+            for state_index in range(self.ramp_lane - 1):
+                self.state[ramp_offset + state_index] = self._safe_detector_occupancy(
+                    self.ramp_detector, state_index
+                )
+            downstream_offset = ramp_offset + self.ramp_lane - 1
+            for state_index in range(self.down_stream_lane):
+                self.state[downstream_offset + state_index] = self._safe_detector_occupancy(
+                    self.down_stream_detector, state_index
+                )
 
-            self.state[self.bottleneck_lane + self.ramp_lane + self.down_stream_lane] = get_bottleneck_speed('E4', 6,1, 141)
-            current_tet = compute_TET('E4', 1, 141)
-            current_tit = compute_TIT('E4', 1, 141)
+            self.state[self.bottleneck_lane + self.ramp_lane + self.down_stream_lane] = get_bottleneck_speed(
+                self.bottleneck_edge,
+                self.bottleneck_metric_lanes,
+                self.bottleneck_start_position,
+                self.bottleneck_end_position,
+            )
+            current_tet = compute_TET(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position)
+            current_tit = compute_TIT(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position)
             self.TET += current_tet
             self.TIT += current_tit
-            bottleneck_avg_vehicle_TTC.append(get_average_ttc('E4', 1, 141))
-            current_density = get_bottleneck_avg_density('E4', 6,1, 141)
-            current_speed = get_bottleneck_speed('E4', 6,1, 141)
+            bottleneck_avg_vehicle_TTC.append(
+                get_average_ttc(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position)
+            )
+            current_density = get_bottleneck_avg_density(
+                self.bottleneck_edge,
+                self.bottleneck_metric_lanes,
+                self.bottleneck_start_position,
+                self.bottleneck_end_position,
+            )
+            current_speed = get_bottleneck_speed(
+                self.bottleneck_edge,
+                self.bottleneck_metric_lanes,
+                self.bottleneck_start_position,
+                self.bottleneck_end_position,
+            )
             self.last_reference_speed_mps = max(float(current_speed), 1.0)
             bottleneck_avg_density.append(current_density)
             bottleneck_avg_speed.append(current_speed)
@@ -297,8 +354,9 @@ class SumoEnv(Env):
 
             if test and self.ws is not None:
                 new_data = [
-                    get_bottleneck_avg_density('E4', 6,1, 141), get_bottleneck_speed('E4', 6,1, 141),
-                    get_average_ttc('E4',1, 141), traci.lanearea.getJamLengthMeters(self.detector_lane[0]),
+                    current_density, current_speed,
+                    get_average_ttc(self.bottleneck_edge, self.bottleneck_start_position, self.bottleneck_end_position),
+                    traci.lanearea.getJamLengthMeters(self.detector_lane[0]),
                     traci.lanearea.getJamLengthMeters(self.detector_lane[1]),
                     self.speed_limit,
                     mapped_value, end_value]
@@ -317,14 +375,18 @@ class SumoEnv(Env):
                     # 将新的数据写入 CSV 文件的新行
                     writer.writerow(new_data)
                 print("新数据已添加到 CSV 文件中。")
-            if test:
+            if test and self.ws is not None:
                 self.total_row_num += 1
                 self.ws.cell(row=self.total_row_num, column=2,
-                             value=get_bottleneck_avg_density('E4', 6,1, 141))
+                             value=current_density)
                 self.ws.cell(row=self.total_row_num, column=3,
-                             value=get_bottleneck_speed('E4',6,1, 141))
+                             value=current_speed)
                 self.ws.cell(row=self.total_row_num, column=4,
-                             value=get_average_ttc('E4',1, 141))
+                             value=get_average_ttc(
+                                 self.bottleneck_edge,
+                                 self.bottleneck_start_position,
+                                 self.bottleneck_end_position,
+                             ))
                 self.ws.cell(row=self.total_row_num, column=5,
                              value=traci.lanearea.getJamLengthMeters(self.detector_lane[0]))
                 self.ws.cell(row=self.total_row_num, column=6,
@@ -347,8 +409,8 @@ class SumoEnv(Env):
             self.step_num += 1
 
             jam_lengths = [
-                traci.lanearea.getJamLengthMeters(self.detector_lane[i])
-                for i in range(len(self.detector_lane))
+                traci.lanearea.getJamLengthMeters(detector_id)
+                for detector_id in self.detector_lane
             ]
 
             control_active = self.congestion_detector.update(
@@ -502,6 +564,7 @@ class SumoEnv(Env):
         pass
 
     def reset(self, *args, **kwargs):
+        self._configure_scenario_runtime()
         self.mean_speeds = []
         state_sequence = [[0] * self.observation_dim for _ in range(self.aggregation_time)]
         self.TET = 0
@@ -533,20 +596,30 @@ class SumoEnv(Env):
         #               ramp_std_dev=182.98711898460425, 6, cav=0.6)
         # writenewtrips(main_mean_flow=8000, main_std_dev=154.24640151702852, ramp_mean_flow=4500,
         #               ramp_std_dev=182.98711898460425, hours=1, cav=0.6)
+        if self.scenario_name == "lane_reduction":
+            active_main_flow_base = np.array([4293, 4293, 4293, 4293, 4293, 4293], dtype=float)
+            active_ramp_flow_base = np.zeros(6, dtype=float)
+        else:
+            active_main_flow_base = self.main_flow_base
+            active_ramp_flow_base = self.ramp_flow_base
+
         if self.randomize_training_demand:
             cav_penetration = float(np.random.uniform(*self.cav_penetration_range))
             main_scale = float(np.random.uniform(0.85, 1.15))
             ramp_scale = float(np.random.uniform(0.85, 1.20))
-            main_flow = np.maximum(self.main_flow_base * main_scale, 1).astype(int).tolist()
-            ramp_flow = np.maximum(self.ramp_flow_base * ramp_scale, 1).astype(int).tolist()
+            main_flow = np.maximum(active_main_flow_base * main_scale, 1).astype(int).tolist()
+            ramp_flow = np.maximum(active_ramp_flow_base * ramp_scale, 0).astype(int).tolist()
         else:
             cav_penetration = float(self.test_cav_penetration)
-            main_flow = list(self.test_main_flow) if self.test_main_flow is not None else self.main_flow_base.astype(int).tolist()
-            ramp_flow = list(self.test_ramp_flow) if self.test_ramp_flow is not None else self.ramp_flow_base.astype(int).tolist()
+            main_flow = list(self.test_main_flow) if self.test_main_flow is not None else active_main_flow_base.astype(int).tolist()
+            ramp_flow = list(self.test_ramp_flow) if self.test_ramp_flow is not None else active_ramp_flow_base.astype(int).tolist()
 
-        writenewtrips(main_flow, 154.24640151702852, ramp_flow, 182.98711898460425, 6, cav_penetration)
+        if self.scenario_name == "lane_reduction":
+            write_lane_reduction_trips(main_flow, 154.24640151702852, 6, cav_penetration)
+        else:
+            writenewtrips(main_flow, 154.24640151702852, ramp_flow, 182.98711898460425, 6, cav_penetration)
 
-        traci.start(sumoCmd)
+        traci.start(build_sumo_cmd(self.sumo_config_file))
         return  state_sequence
 
     @classmethod

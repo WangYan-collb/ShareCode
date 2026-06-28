@@ -1,0 +1,35 @@
+<net version="1.20" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+    <location netOffset="0.00,0.00" convBoundary="0.00,0.00,2996.00,9.60" origBoundary="0.00,0.00,2996.00,9.60" projParameter="!"/>
+
+    <edge id="E1" from="J0" to="J1" priority="14">
+        <lane id="E1_0" index="0" speed="33.33" length="1900.00" width="3.20" shape="0.00,0.00 1900.00,0.00"/>
+        <lane id="E1_1" index="1" speed="33.33" length="1900.00" width="3.20" shape="0.00,3.20 1900.00,3.20"/>
+        <lane id="E1_2" index="2" speed="33.33" length="1900.00" width="3.20" shape="0.00,6.40 1900.00,6.40"/>
+        <lane id="E1_3" index="3" speed="33.33" length="1900.00" width="3.20" shape="0.00,9.60 1900.00,9.60"/>
+    </edge>
+    <edge id="E4" from="J1" to="J2" priority="14">
+        <lane id="E4_0" index="0" speed="27.78" length="296.00" width="3.20" shape="1900.00,0.00 2196.00,0.00"/>
+        <lane id="E4_1" index="1" speed="27.78" length="296.00" width="3.20" shape="1900.00,3.20 2196.00,3.20"/>
+        <lane id="E4_2" index="2" speed="27.78" length="296.00" width="3.20" shape="1900.00,6.40 2196.00,6.40"/>
+    </edge>
+    <edge id="E6" from="J2" to="J3" priority="14">
+        <lane id="E6_0" index="0" speed="33.33" length="800.00" width="3.20" shape="2196.00,0.00 2996.00,0.00"/>
+        <lane id="E6_1" index="1" speed="33.33" length="800.00" width="3.20" shape="2196.00,3.20 2996.00,3.20"/>
+        <lane id="E6_2" index="2" speed="33.33" length="800.00" width="3.20" shape="2196.00,6.40 2996.00,6.40"/>
+        <lane id="E6_3" index="3" speed="33.33" length="800.00" width="3.20" shape="2196.00,9.60 2996.00,9.60"/>
+    </edge>
+
+    <junction id="J0" type="dead_end" x="0.00" y="4.80" incLanes="" intLanes="" shape="0.00,-1.60 0.00,11.20"/>
+    <junction id="J1" type="priority" x="1900.00" y="4.80" incLanes="E1_0 E1_1 E1_2 E1_3" intLanes="" shape="1900.00,-1.60 1900.00,11.20"/>
+    <junction id="J2" type="priority" x="2196.00" y="4.80" incLanes="E4_0 E4_1 E4_2" intLanes="" shape="2196.00,-1.60 2196.00,11.20"/>
+    <junction id="J3" type="dead_end" x="2996.00" y="4.80" incLanes="E6_0 E6_1 E6_2 E6_3" intLanes="" shape="2996.00,-1.60 2996.00,11.20"/>
+
+    <connection from="E1" to="E4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="3" toLane="2" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="2" toLane="3" dir="s" state="M"/>
+</net>

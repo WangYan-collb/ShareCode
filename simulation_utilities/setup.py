@@ -14,4 +14,8 @@ executable1 = 'sumo.exe'
 sumoBinary = os.path.join(os.environ['SUMO_HOME'], 'bin', executable1)
 
 
-sumoCmd = [sumoBinary, "-c", filename, '--start']
+def build_sumo_cmd(config_file=filename):
+    return [sumoBinary, "-c", str(config_file), '--start']
+
+
+sumoCmd = build_sumo_cmd(filename)

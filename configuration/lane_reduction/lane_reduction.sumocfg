@@ -1,0 +1,19 @@
+<configuration>
+    <input>
+        <net-file value="lane_reduction.net.xml"/>
+        <route-files value="lane_reduction.rou.xml"/>
+        <additional-files value="lane_reduction.add.xml"/>
+    </input>
+    <time>
+        <begin value="0"/>
+        <end value="3600"/>
+        <step-length value="1"/>
+    </time>
+    <output>
+        <summary-output value="lane_reduction_summary.xml"/>
+    </output>
+    <gui_only>
+        <start value="true"/>
+        <quit-on-end value="true"/>
+    </gui_only>
+</configuration>

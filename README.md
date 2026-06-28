@@ -155,6 +155,7 @@ The paper-style configs are in:
 
 ```text
 experiments/paper_experiments.py
+configuration/lane_reduction/
 ```
 
 Run a dry preview in PyCharm or terminal:
@@ -178,7 +179,14 @@ Results are appended to:
 outputs/evaluation/paper_experiments.csv
 ```
 
-Note: Scenario 2 is defined in the experiment config. To fully reproduce the paper's lane-reduction scenario, place the lane-reduction SUMO network and `.sumocfg` files in `configuration/` and map the scenario to that config.
+Scenario 2 is now mapped to `configuration/lane_reduction/lane_reduction.sumocfg`. This network follows the paper layout: four-lane upstream control section, 296 m temporary lane-reduction bottleneck with one closed lane, and four-lane downstream recovery section. The route file is regenerated automatically before each lane-reduction run.
+
+If you want to regenerate the lane-reduction network on Windows, run:
+
+```bat
+cd configuration\lane_reduction
+"%SUMO_HOME%\bin\netconvert.exe" -c lane_reduction.netccfg
+```
 
 ## Generated Files
 

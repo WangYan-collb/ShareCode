@@ -1,0 +1,7 @@
+<routes>
+    <vType id="HDV_0" color="127,255,0" length="3.5" lcStrategic="-1" speedFactor="normc(1,0.1,0.2,2)" carFollowModel="Krauss" accel="2.6" decel="4.5" sigma="0.5" minGap="2.5" tau="2.0" />
+    <vType id="HDV_1" color="255,0,255" length="3.5" lcStrategic="0" speedFactor="normc(1,0.1,0.2,2)" carFollowModel="W99" accel="2.0" decel="5.0" cc1="1.5" tau="1.4" minGap="2.0" />
+    <vType id="HDV_2" color="30,144,255" length="7.0" lcStrategic="-1" speedFactor="normc(1,0.1,0.2,2)" carFollowModel="W99" accel="1.5" decel="3.5" tau="1.5" minGap="3.0" />
+    <vType id="CAV" color="255,0,0" length="3.5" lcStrategic="0" carFollowModel="IDM" accel="3.0" decel="5.5" tau="1.0" minGap="1.4" />
+    <route id="mainline" edges="E1 E4 E6"/>
+</routes>

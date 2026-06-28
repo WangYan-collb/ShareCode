@@ -22,6 +22,7 @@ class ScenarioConfig:
     lane_count: int
     cav_penetration: float = 0.3
     fixed_gap_m: float | None = None
+    sumo_config: str = ""
 
 
 @dataclass(frozen=True)
@@ -41,12 +42,12 @@ M25_ON_RAMP = ScenarioConfig(
     ramp_flow=[2446, 2446, 2446, 2446, 2446, 2446],
     lane_count=5,
     cav_penetration=0.3,
+    sumo_config="configuration/new_config/lanemerge.sumocfg",
 )
 
 
-# Scenario 2 is included as a paper experiment definition. To fully reproduce it,
-# provide the lane-reduction SUMO network/config files and map this scenario to
-# that configuration. Until then, the runner can still use the demand profile.
+# Scenario 2 follows the paper lane-reduction setup: four lanes upstream,
+# one lane closed through the 296 m bottleneck, and four lanes downstream.
 LANE_REDUCTION = ScenarioConfig(
     name="lane_reduction",
     description="Scenario 2: temporary lane-reduction bottleneck",
@@ -54,6 +55,7 @@ LANE_REDUCTION = ScenarioConfig(
     ramp_flow=[0, 0, 0, 0, 0, 0],
     lane_count=4,
     cav_penetration=0.3,
+    sumo_config="configuration/lane_reduction/lane_reduction.sumocfg",
 )
 
 

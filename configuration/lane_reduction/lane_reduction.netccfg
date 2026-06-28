@@ -1,0 +1,14 @@
+<configuration>
+    <input>
+        <node-files value="lane_reduction.nod.xml"/>
+        <edge-files value="lane_reduction.edg.xml"/>
+        <connection-files value="lane_reduction.con.xml"/>
+    </input>
+    <output>
+        <output-file value="lane_reduction.net.xml"/>
+    </output>
+    <processing>
+        <no-internal-links value="true"/>
+        <no-turnarounds value="true"/>
+    </processing>
+</configuration>
