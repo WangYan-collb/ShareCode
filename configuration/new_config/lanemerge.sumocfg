@@ -1,0 +1,17 @@
+<configuration>
+    <input>
+        <net-file value="test2.net.xml"/>
+        <route-files value="merge_veh.rou.xml"/>
+		<additional-files value="E2_info.xml,edge_based_dump1.xml,lane_based_dump1.xml"/>
+    </input>
+    <viewsettings>
+    <delay value="10"/>
+    </viewsettings>
+    <output>
+         <summary-output value="output_sumo.xml"/>
+    </output>
+    <gui_only>
+	<start value='true'/>
+	<quit-on-end value='true'/>
+    </gui_only>
+</configuration>

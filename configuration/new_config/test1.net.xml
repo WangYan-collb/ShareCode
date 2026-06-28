@@ -1,0 +1,209 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-09-15 18:08:35 by Eclipse SUMO netedit Version 1.18.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="C:\Users\wangy\Desktop\new_mvsl_pro\configuration\new_config\test1.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\wangy\Desktop\new_mvsl_pro\configuration\new_config\test1.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="0"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.50"/>
+        <rectangular-lane-cut value="0"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="0"/>
+    </pedestrian>
+
+</configuration>
+-->
+
+<net version="1.16" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-672033.67,-5702638.02" convBoundary="0.00,0.00,1306.22,3287.36" origBoundary="-0.524187,51.448758,-0.503796,51.477891" projParameter="+proj=utm +zone=30 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.motorway" priority="14" numLanes="2" speed="39.44" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+    <type id="highway.motorway_link" priority="9" numLanes="1" speed="22.22" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+    <type id="highway.service" priority="1" numLanes="1" speed="5.56" allow="pedestrian delivery bicycle" oneway="0"/>
+
+    <edge id=":1588846838_0" function="internal">
+        <lane id=":1588846838_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.29" shape="673.85,1622.10 673.65,1621.86"/>
+        <lane id=":1588846838_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.29" shape="676.30,1620.04 676.13,1619.84"/>
+    </edge>
+    <edge id=":206978159_0" function="internal">
+        <lane id=":206978159_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.30" shape="298.97,802.92 298.92,802.67"/>
+        <lane id=":206978159_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.30" shape="302.11,802.27 302.05,802.00"/>
+        <lane id=":206978159_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.30" shape="305.24,801.63 305.18,801.33"/>
+        <lane id=":206978159_0_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.30" shape="308.37,800.98 308.31,800.67"/>
+        <lane id=":206978159_0_4" index="4" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="0.30" shape="311.51,800.33 311.44,800.00"/>
+    </edge>
+    <edge id=":2736446128_0" function="internal">
+        <lane id=":2736446128_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="509.01,1417.78 507.91,1415.57 507.51,1413.88 507.15,1412.17 506.14,1409.90"/>
+        <lane id=":2736446128_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="511.71,1416.06 510.19,1414.13 508.86,1413.02 507.56,1411.89 506.14,1409.90"/>
+        <lane id=":2736446128_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="514.41,1414.34 512.91,1412.45 511.60,1411.38 510.32,1410.28 508.93,1408.32"/>
+        <lane id=":2736446128_0_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="517.11,1412.63 515.64,1410.78 514.35,1409.73 513.09,1408.66 511.72,1406.75"/>
+        <lane id=":2736446128_0_4" index="4" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="519.81,1410.91 518.37,1409.10 517.09,1408.08 515.85,1407.04 514.50,1405.17"/>
+        <lane id=":2736446128_0_5" index="5" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="8.10" shape="522.51,1409.19 521.09,1407.42 519.83,1406.43 518.61,1405.42 517.29,1403.60"/>
+    </edge>
+    <edge id=":2736446138_0" function="internal">
+        <lane id=":2736446138_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="7.95" shape="590.07,1542.38 588.80,1540.57 587.58,1539.59 586.32,1538.63 584.90,1536.91"/>
+        <lane id=":2736446138_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="7.95" shape="592.89,1540.88 591.59,1539.00 590.34,1537.97 589.05,1536.98 587.60,1535.19"/>
+        <lane id=":2736446138_0_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="7.95" shape="595.72,1539.37 594.38,1537.43 593.11,1536.36 591.79,1535.32 590.30,1533.47"/>
+        <lane id=":2736446138_0_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="7.95" shape="598.54,1537.86 597.17,1535.86 595.87,1534.74 594.53,1533.66 593.00,1531.75"/>
+    </edge>
+    <edge id=":2736446138_4" function="internal">
+        <lane id=":2736446138_4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="22.74" length="7.38" shape="601.41,1535.43 599.50,1534.04 598.18,1533.07 597.04,1531.93 595.70,1530.03"/>
+        <lane id=":2736446138_4_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="21.10" length="7.38" shape="603.36,1532.90 601.71,1531.71 600.56,1530.90 599.56,1529.94 598.40,1528.31"/>
+    </edge>
+    <edge id=":8856953367_0" function="internal">
+        <lane id=":8856953367_0_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="360.87,997.43 361.35,996.07 362.02,995.48 362.90,995.67 363.97,996.63"/>
+    </edge>
+    <edge id=":8856953368_0" function="internal">
+        <lane id=":8856953368_0_0" index="0" allow="pedestrian delivery bicycle" speed="3.65" length="4.67" shape="364.82,999.93 364.34,1001.29 363.67,1001.88 362.79,1001.69 361.72,1000.73"/>
+    </edge>
+
+    <edge id="-957141718" from="8856953368" to="8856953367" priority="1" type="highway.service">
+        <lane id="-957141718_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="3.41" shape="361.72,1000.73 360.87,997.43"/>
+    </edge>
+    <edge id="957141718" from="8856953367" to="8856953368" priority="1" type="highway.service">
+        <lane id="957141718_0" index="0" allow="pedestrian delivery bicycle" speed="5.56" length="3.41" shape="363.97,996.63 364.82,999.93"/>
+    </edge>
+    <edge id="E1" from="1978328319" to="2736446138" priority="14" type="highway.motorway" spreadType="center" shape="1306.22,3287.36 1302.66,3258.28 1266.36,2911.28 852.32,1875.43 800.45,1804.49 741.32,1728.81 694.66,1670.41 647.81,1611.58 597.63,1546.35 583.25,1519.42">
+        <lane id="E1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="1916.96" shape="1301.46,3287.94 1297.89,3258.82 1261.66,2912.44 848.09,1877.77 796.62,1807.38 737.55,1731.79 690.91,1673.40 644.03,1614.54 593.58,1548.96 590.07,1542.38"/>
+        <lane id="E1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="1916.96" shape="1304.63,3287.55 1301.07,3258.46 1264.79,2911.67 850.91,1876.21 799.17,1805.45 740.06,1729.80 693.41,1671.41 646.55,1612.57 596.28,1547.22 592.89,1540.88"/>
+        <lane id="E1_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="1916.96" shape="1307.81,3287.17 1304.25,3258.10 1267.93,2910.89 853.73,1874.65 801.73,1803.53 742.58,1727.82 695.91,1669.41 649.07,1610.59 598.98,1545.48 595.72,1539.37"/>
+        <lane id="E1_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="1916.96" shape="1310.98,3286.78 1307.43,3257.74 1271.06,2910.12 856.55,1873.09 804.28,1801.60 745.09,1725.83 698.41,1667.42 651.59,1608.62 601.68,1543.74 598.54,1537.86"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="E2" from="1627221021" to="1588846838" priority="9" type="highway.motorway_link" spreadType="center">
+        <lane id="E2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="116.33" shape="748.48,1711.33 673.85,1622.10"/>
+        <lane id="E2_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="116.33" shape="750.94,1709.27 676.30,1620.04"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="E3" from="1588846838" to="2736446138" priority="9" type="highway.motorway_link" spreadType="center" shape="674.98,1620.96 607.88,1538.40 583.25,1519.42">
+        <lane id="E3_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="113.18" shape="673.65,1621.86 606.76,1539.55 601.41,1535.43" changeLeft="authority" changeRight="authority"/>
+        <lane id="E3_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="113.18" shape="676.13,1619.84 609.00,1537.25 603.36,1532.90" changeLeft="authority" changeRight="authority"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="E4" from="2736446138" to="2736446128" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="E4_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" acceleration="1" shape="584.90,1536.91 509.01,1417.78"/>
+        <lane id="E4_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" acceleration="1" shape="587.60,1535.19 511.71,1416.06"/>
+        <lane id="E4_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" acceleration="1" shape="590.30,1533.47 514.41,1414.34"/>
+        <lane id="E4_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" acceleration="1" shape="593.00,1531.75 517.11,1412.63"/>
+        <lane id="E4_4" index="4" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" shape="595.70,1530.03 519.81,1410.91" changeLeft="authority"/>
+        <lane id="E4_5" index="5" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="141.24" shape="598.40,1528.31 522.51,1409.19" changeLeft="authority" changeRight="authority"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="E6" from="2736446128" to="206978159" priority="14" type="highway.motorway" spreadType="center" shape="513.65,1410.17 475.46,1342.61 337.91,960.18 305.21,801.48">
+        <lane id="E6_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="641.98" shape="506.14,1409.90 469.62,1345.29 331.73,961.92 298.97,802.92"/>
+        <lane id="E6_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="641.98" shape="508.93,1408.32 472.54,1343.95 334.82,961.05 302.11,802.27"/>
+        <lane id="E6_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="641.98" shape="511.72,1406.75 475.46,1342.61 337.91,960.18 305.24,801.63"/>
+        <lane id="E6_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="641.98" shape="514.50,1405.17 478.38,1341.27 341.00,959.31 308.37,800.98"/>
+        <lane id="E6_4" index="4" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="641.98" shape="517.29,1403.60 481.30,1339.93 344.09,958.44 311.51,800.33"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="E7" from="206978159" to="1588846830" priority="14" type="highway.motorway" spreadType="center" shape="305.21,801.48 243.77,513.67 0.00,0.00">
+        <lane id="E7_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="862.72" shape="298.92,802.67 237.67,515.74 -5.78,2.74"/>
+        <lane id="E7_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="862.72" shape="302.05,802.00 240.72,514.70 -2.89,1.37"/>
+        <lane id="E7_2" index="2" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="862.72" shape="305.18,801.33 243.77,513.67 -0.00,-0.00"/>
+        <lane id="E7_3" index="3" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="862.72" shape="308.31,800.67 246.82,512.64 2.89,-1.37"/>
+        <lane id="E7_4" index="4" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="862.72" shape="311.44,800.00 249.87,511.60 5.78,-2.74"/>
+        <param key="ref" value="M25"/>
+    </edge>
+
+    <junction id="1588846830" type="dead_end" x="0.00" y="0.00" incLanes="E7_0 E7_1 E7_2 E7_3 E7_4" intLanes="" shape="-7.23,3.43 7.23,-3.43"/>
+    <junction id="1588846838" type="priority" x="674.98" y="1620.96" incLanes="E2_0 E2_1" intLanes=":1588846838_0_0 :1588846838_0_1" shape="672.62,1623.12 677.53,1619.02 677.37,1618.83 672.41,1622.87">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="1627221021" type="dead_end" x="749.71" y="1710.30" incLanes="" intLanes="" shape="752.16,1708.25 747.26,1712.35"/>
+    <junction id="1978328319" type="dead_end" x="1306.22" y="3287.36" incLanes="" intLanes="" shape="1312.57,3286.58 1299.87,3288.14"/>
+    <junction id="206978159" type="priority" x="305.21" y="801.48" incLanes="E6_0 E6_1 E6_2 E6_3 E6_4" intLanes=":206978159_0_0 :206978159_0_1 :206978159_0_2 :206978159_0_3 :206978159_0_4" shape="297.40,803.24 313.08,800.01 313.00,799.66 297.36,803.00">
+        <request index="0" response="00000" foes="00000" cont="0"/>
+        <request index="1" response="00000" foes="00000" cont="0"/>
+        <request index="2" response="00000" foes="00000" cont="0"/>
+        <request index="3" response="00000" foes="00000" cont="0"/>
+        <request index="4" response="00000" foes="00000" cont="0"/>
+    </junction>
+    <junction id="2736446128" type="priority" x="513.65" y="1410.17" incLanes="E4_0 E4_1 E4_2 E4_3 E4_4 E4_5" intLanes=":2736446128_0_0 :2736446128_0_1 :2736446128_0_2 :2736446128_0_3 :2736446128_0_4 :2736446128_0_5" shape="507.67,1418.64 523.86,1408.33 522.03,1406.21 521.21,1405.61 520.40,1405.00 519.57,1404.14 518.68,1402.81 504.75,1410.69 505.93,1413.59 506.14,1414.71 506.36,1415.81 506.80,1417.07">
+        <request index="0" response="000010" foes="000010" cont="0"/>
+        <request index="1" response="000000" foes="000001" cont="0"/>
+        <request index="2" response="000000" foes="000000" cont="0"/>
+        <request index="3" response="000000" foes="000000" cont="0"/>
+        <request index="4" response="000000" foes="000000" cont="0"/>
+        <request index="5" response="000000" foes="000000" cont="0"/>
+    </junction>
+    <junction id="2736446138" type="priority" x="583.25" y="1519.42" incLanes="E1_0 E1_1 E1_2 E1_3 E3_0 E3_1" intLanes=":2736446138_0_0 :2736446138_0_1 :2736446138_0_2 :2736446138_0_3 :2736446138_4_0 :2736446138_4_1" shape="588.66,1543.14 599.95,1537.11 600.43,1536.70 604.34,1531.63 602.43,1530.29 601.75,1529.81 601.13,1529.28 600.50,1528.54 599.75,1527.45 583.55,1537.77 585.38,1539.82 586.20,1540.40 587.00,1540.99 587.81,1541.82">
+        <request index="0" response="000000" foes="000000" cont="0"/>
+        <request index="1" response="000000" foes="000000" cont="0"/>
+        <request index="2" response="000000" foes="000000" cont="0"/>
+        <request index="3" response="000000" foes="000000" cont="0"/>
+        <request index="4" response="000000" foes="000000" cont="0"/>
+        <request index="5" response="000000" foes="000000" cont="0"/>
+    </junction>
+    <junction id="8856953367" type="priority" x="362.42" y="997.03" incLanes="-957141718_0" intLanes=":8856953367_0_0" shape="362.42,997.03 359.32,997.83 362.42,997.03">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+    <junction id="8856953368" type="priority" x="363.27" y="1000.33" incLanes="957141718_0" intLanes=":8856953368_0_0" shape="363.27,1000.33 366.37,999.53 363.27,1000.33">
+        <request index="0" response="0" foes="0" cont="0"/>
+    </junction>
+
+    <connection from="-957141718" to="957141718" fromLane="0" toLane="0" via=":8856953367_0_0" dir="t" state="M"/>
+    <connection from="957141718" to="-957141718" fromLane="0" toLane="0" via=":8856953368_0_0" dir="t" state="M"/>
+    <connection from="E1" to="E4" fromLane="0" toLane="0" via=":2736446138_0_0" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="1" toLane="1" via=":2736446138_0_1" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="2" toLane="2" via=":2736446138_0_2" dir="s" state="M"/>
+    <connection from="E1" to="E4" fromLane="3" toLane="3" via=":2736446138_0_3" dir="s" state="M"/>
+    <connection from="E2" to="E3" fromLane="0" toLane="0" via=":1588846838_0_0" dir="s" state="M"/>
+    <connection from="E2" to="E3" fromLane="1" toLane="1" via=":1588846838_0_1" dir="s" state="M"/>
+    <connection from="E3" to="E4" fromLane="0" toLane="4" via=":2736446138_4_0" dir="s" state="M"/>
+    <connection from="E3" to="E4" fromLane="1" toLane="5" via=":2736446138_4_1" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="0" toLane="0" via=":2736446128_0_0" dir="s" state="m"/>
+    <connection from="E4" to="E6" fromLane="1" toLane="0" keepClear="0" via=":2736446128_0_1" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="2" toLane="1" keepClear="0" via=":2736446128_0_2" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="3" toLane="2" keepClear="0" via=":2736446128_0_3" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="4" toLane="3" keepClear="0" via=":2736446128_0_4" dir="s" state="M"/>
+    <connection from="E4" to="E6" fromLane="5" toLane="4" keepClear="0" via=":2736446128_0_5" dir="s" state="M"/>
+    <connection from="E6" to="E7" fromLane="0" toLane="0" via=":206978159_0_0" dir="s" state="M"/>
+    <connection from="E6" to="E7" fromLane="1" toLane="1" via=":206978159_0_1" dir="s" state="M"/>
+    <connection from="E6" to="E7" fromLane="2" toLane="2" via=":206978159_0_2" dir="s" state="M"/>
+    <connection from="E6" to="E7" fromLane="3" toLane="3" via=":206978159_0_3" dir="s" state="M"/>
+    <connection from="E6" to="E7" fromLane="4" toLane="4" via=":206978159_0_4" dir="s" state="M"/>
+
+    <connection from=":1588846838_0" to="E3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":1588846838_0" to="E3" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":206978159_0" to="E7" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":206978159_0" to="E7" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":206978159_0" to="E7" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":206978159_0" to="E7" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":206978159_0" to="E7" fromLane="4" toLane="4" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="2" toLane="1" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="3" toLane="2" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="4" toLane="3" dir="s" state="M"/>
+    <connection from=":2736446128_0" to="E6" fromLane="5" toLane="4" dir="s" state="M"/>
+    <connection from=":2736446138_0" to="E4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":2736446138_0" to="E4" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":2736446138_0" to="E4" fromLane="2" toLane="2" dir="s" state="M"/>
+    <connection from=":2736446138_0" to="E4" fromLane="3" toLane="3" dir="s" state="M"/>
+    <connection from=":2736446138_4" to="E4" fromLane="0" toLane="4" dir="s" state="M"/>
+    <connection from=":2736446138_4" to="E4" fromLane="1" toLane="5" dir="s" state="M"/>
+    <connection from=":8856953367_0" to="957141718" fromLane="0" toLane="0" dir="t" state="M"/>
+    <connection from=":8856953368_0" to="-957141718" fromLane="0" toLane="0" dir="t" state="M"/>
+
+</net>

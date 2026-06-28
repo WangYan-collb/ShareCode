@@ -1,0 +1,27 @@
+<additional>
+        <laneAreaDetector id="7" lane="e3_0" pos="1" endPos="499" friendlyPos="false" freq="1" file="output.xml"/>
+        <laneAreaDetector id="8" lane="e3_1" pos="1" endPos="499" friendlyPos="false" freq="1" file="output.xml"/>
+
+    <laneAreaDetector id="10" lane="e4_0" pos="1" endPos="999" friendlyPos="false" freq="1" file="output.xml"/>
+   <laneAreaDetector id="11" lane="e4_1" pos="1" endPos="999" friendlyPos="false" freq="1" file="output.xml"/>
+
+     <laneAreaDetector id="12" lane="e1_0" pos="7000" endPos="7499" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="13" lane="e1_1" pos="7000" endPos="7499" friendlyPos="false" freq="1" file="output.xml"/>
+
+   <inductionLoop id="3_0_0" lane="e3_0" pos="100" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="3_1_0" lane="e3_1" pos="100" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+         <inductionLoop id="3_0_1" lane="e3_0" pos="199" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="3_1_1" lane="e3_1" pos="199" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+     <inductionLoop id="4_0_0" lane="e4_0" pos="1" freq="1" file="output_E2.xml" friendlyPos="1"/>
+    <inductionLoop id="4_1_0" lane="e4_1" pos="1" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+          <inductionLoop id="4_0_1" lane="e4_0" pos="500" freq="1" file="output_E2.xml" friendlyPos="1"/>
+    <inductionLoop id="4_1_1" lane="e4_1" pos="500" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+
+</additional>

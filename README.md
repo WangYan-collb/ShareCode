@@ -1,0 +1,152 @@
+# MVSL CAV Control With Transformer Beta-PPO
+
+This project studies variable speed limit control for mixed highway traffic with Connected and Automated Vehicles (CAVs). The main controller is a Transformer-enhanced continuous PPO model using Beta action distributions. DDPG and TD3 are retained as comparison algorithms.
+
+## Project Structure
+
+```text
+ShareCode/
+  PPO/                     # Transformer Beta-PPO training and testing
+  Ddpg/                    # DDPG comparison code
+  TD3/                     # TD3 comparison code
+  SUMO_ENVIRONMENT/        # SUMO environment, MVSL logic, CAV bottleneck control
+  configuration/           # SUMO network, route, detector, and config files
+  simulation_utilities/    # SUMO startup helpers
+  get_configuration_path/  # Windows/PyCharm-safe config path resolution
+  rl_utilities/            # reward functions
+  outputs/                 # generated logs and trained models
+```
+
+The previous duplicated project folders were consolidated into the root-level folders above.
+
+## Main Model
+
+The PPO controller uses:
+
+- a Transformer encoder for traffic state sequences;
+- a Beta distribution policy for bounded continuous actions;
+- a critic head sharing the encoded traffic features;
+- PPO clipped policy updates.
+
+Beta-PPO replaces the old Gaussian-noise-and-clamp action logic. Each raw action is sampled directly in `[0, 1]`, which is more appropriate for bounded VSL control variables.
+
+## Action Design
+
+The PPO action has four continuous dimensions:
+
+```text
+[speed_limit, longitudinal_search_gap, control_zone_start, control_zone_end]
+```
+
+These are mapped to physical controls in `SUMO_ENVIRONMENT/control_utils.py`:
+
+- `speed_limit`: CAV speed limit, default range `60-110 km/h`;
+- `longitudinal_search_gap`: speed-aware search gap using `v * headway + standstill_gap + vehicle_length`;
+- `control_zone_start`: upstream control region start;
+- `control_zone_end`: upstream control region end.
+
+The longitudinal search gap is no longer a fixed distance. It changes with reference speed and a headway range, which is more realistic for highway traffic.
+
+## Congestion-Triggered MVSL
+
+The environment does not apply speed control at every DRL step. `CongestionDetector` first checks density, speed, queue length, and TIT/TET risk. MVSL is activated only when congestion or congestion risk persists. During free-flow traffic, no CAV speed control is applied.
+
+## Moving Bottleneck Construction
+
+`SUMO_ENVIRONMENT/moving_bottleneck.py` searches for CAVs inside the control zone by lane. It tries to form a cross-lane moving bottleneck with reasonable longitudinal spacing. If CAV coverage is insufficient, it falls back to controlling all available CAVs in the control zone instead of failing silently.
+
+The environment returns control diagnostics in `info`:
+
+- `control_active`
+- `coverage_ratio`
+- `fallback_used`
+- `selected_cav_count`
+- `speed_limit_kmh`
+- `target_gap_m`
+- `control_start_m`
+- `control_end_m`
+
+## Windows And PyCharm Setup
+
+1. Install SUMO for Windows.
+2. Set the Windows environment variable `SUMO_HOME`, for example:
+
+```text
+C:\Program Files (x86)\Eclipse\Sumo
+```
+
+3. Open this project folder in PyCharm.
+4. Create a Python virtual environment in PyCharm.
+5. Install dependencies in the PyCharm terminal:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+6. If `traci` cannot be imported, add this path to the PyCharm run configuration `PYTHONPATH`:
+
+```text
+%SUMO_HOME%\tools
+```
+
+The project resolves SUMO config files from the project directory, so PyCharm working directory differences should not break the configuration path.
+
+## Train PPO
+
+In PyCharm, run `PPO/train_modify.py`.
+
+Terminal equivalent:
+
+```bash
+python PPO/train_modify.py
+```
+
+Training writes logs and model checkpoints under:
+
+```text
+outputs/PPO_logs/
+outputs/PPO_preTrained/
+```
+
+Each episode randomizes CAV penetration rate and traffic demand to improve policy robustness.
+
+## Test PPO
+
+In PyCharm, run `PPO/test.py`.
+
+Terminal equivalent:
+
+```bash
+python PPO/test.py
+```
+
+The test script loads checkpoints from:
+
+```text
+outputs/PPO_preTrained/
+```
+
+## Comparison Algorithms
+
+DDPG and TD3 are kept for comparison:
+
+```text
+Ddpg/
+TD3/
+```
+
+They are not deleted, but the recommended main research path is PPO with Transformer + Beta distribution.
+
+## Experiment Modules
+
+The cleaned project supports three experiment directions:
+
+- different CAV penetration rates;
+- different longitudinal search-gap/headway settings;
+- different lane-count scenarios.
+
+These can be configured through environment parameters and SUMO configuration files.
+
+## Generated Files
+
+Generated logs, checkpoints, CSV files, Excel files, temporary SUMO outputs, plots, and IDE metadata are ignored by `.gitignore`. Keep source code and SUMO configuration files in the repository; keep training products under `outputs/`.

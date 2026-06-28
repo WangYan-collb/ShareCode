@@ -1,0 +1,29 @@
+<additional>
+        <laneAreaDetector id="7" lane="E1_0" pos="916" endPos="1916" friendlyPos="false" freq="1" file="output.xml"/>
+        <laneAreaDetector id="8" lane="E1_1" pos="916" endPos="1916" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="9" lane="E1_2" pos="916" endPos="1916" friendlyPos="false" freq="1" file="output.xml"/>
+        <laneAreaDetector id="10" lane="E1_3" pos="916" endPos="1916" friendlyPos="false" freq="1" file="output.xml"/>
+
+
+    <laneAreaDetector id="11" lane="E3_0" pos="13" endPos="113" friendlyPos="false" freq="1" file="output.xml"/>
+
+
+
+     <laneAreaDetector id="13" lane="E4_0" pos="1" endPos="141" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="14" lane="E4_1" pos="1" endPos="141" friendlyPos="false" freq="1" file="output.xml"/>
+      <laneAreaDetector id="15" lane="E4_2" pos="1" endPos="141" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="16" lane="E4_3" pos="1" endPos="141" friendlyPos="false" freq="1" file="output.xml"/>
+      <laneAreaDetector id="17" lane="E4_4" pos="1" endPos="141" friendlyPos="false" freq="1" file="output.xml"/>
+
+
+  <laneAreaDetector id="19" lane="E6_0" pos="1" endPos="641" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="20" lane="E6_1" pos="1" endPos="641" friendlyPos="false" freq="1" file="output.xml"/>
+      <laneAreaDetector id="21" lane="E6_2" pos="1" endPos="641" friendlyPos="false" freq="1" file="output.xml"/>
+     <laneAreaDetector id="22" lane="E6_3" pos="1" endPos="641" friendlyPos="false" freq="1" file="output.xml"/>
+
+
+
+
+
+
+</additional>

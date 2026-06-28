@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!-- generated on 2024-04-25 18:06:28 by Eclipse SUMO netedit Version 1.18.0
+<configuration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/neteditConfiguration.xsd">
+
+    <input>
+        <sumo-net-file value="C:\Users\wangyan\PycharmProjects\merge_vsl\configuration\test.net.xml"/>
+    </input>
+
+    <output>
+        <output-file value="C:\Users\wangyan\PycharmProjects\merge_vsl\configuration\test.net.xml"/>
+    </output>
+
+    <processing>
+        <geometry.min-radius.fix.railways value="false"/>
+        <geometry.max-grade.fix value="false"/>
+        <offset.disable-normalization value="true"/>
+        <lefthand value="0"/>
+    </processing>
+
+    <junctions>
+        <no-turnarounds value="true"/>
+        <junctions.corner-detail value="5"/>
+        <junctions.limit-turn-speed value="5.50"/>
+        <rectangular-lane-cut value="0"/>
+    </junctions>
+
+    <pedestrian>
+        <walkingareas value="0"/>
+    </pedestrian>
+
+</configuration>
+-->
+
+<net version="1.16" junctionCornerDetail="5" limitTurnSpeed="5.50" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/net_file.xsd">
+
+    <location netOffset="-672033.67,-5702638.02" convBoundary="0.00,0.00,1421.99,4347.92" origBoundary="-0.524187,51.448758,-0.503796,51.477891" projParameter="+proj=utm +zone=30 +ellps=WGS84 +datum=WGS84 +units=m +no_defs"/>
+
+    <type id="highway.motorway" priority="14" numLanes="2" speed="39.44" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+    <type id="highway.motorway_link" priority="9" numLanes="1" speed="22.22" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" oneway="1"/>
+
+    <edge id=":J0_0" function="internal">
+        <lane id=":J0_0_0" index="0" speed="31.29" length="0.28" shape="257.19,747.59 257.08,747.29"/>
+        <lane id=":J0_0_1" index="1" speed="31.29" length="0.28" shape="260.19,746.47 260.11,746.25"/>
+    </edge>
+    <edge id=":j2_0" function="internal">
+        <lane id=":j2_0_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="6.26" shape="587.98,1531.87 586.96,1530.37 586.02,1529.51 585.06,1528.67 583.97,1527.21"/>
+        <lane id=":j2_0_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="6.26" shape="590.80,1530.35 589.76,1528.81 588.80,1527.93 587.82,1527.05 586.71,1525.56"/>
+    </edge>
+    <edge id=":j2_2" function="internal">
+        <lane id=":j2_2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="15.91" length="5.85" shape="593.65,1527.88 592.22,1526.88 591.24,1526.17 590.41,1525.33 589.45,1523.90"/>
+    </edge>
+    <edge id=":j4_0" function="internal">
+        <lane id=":j4_0_0" index="0" speed="31.29" length="6.55" shape="483.66,1360.90 482.86,1359.06 482.72,1357.65 482.69,1356.19 482.20,1354.20"/>
+        <lane id=":j4_0_1" index="1" speed="31.29" length="6.55" shape="486.40,1359.24 485.19,1357.70 484.10,1356.82 483.10,1355.89 482.20,1354.20"/>
+        <lane id=":j4_0_2" index="2" speed="31.29" length="6.55" shape="489.14,1357.59 488.02,1356.20 486.98,1355.43 486.04,1354.61 485.20,1353.08"/>
+    </edge>
+
+    <edge id="e1" from="j1" to="j2" priority="14" type="highway.motorway" spreadType="center" length="3000.00" shape="1421.99,4347.92 1302.66,3258.28 1266.36,2911.28 852.32,1875.43 800.45,1804.49 741.32,1728.81 694.66,1670.41 647.81,1611.58 597.63,1546.35 583.64,1520.47">
+        <lane id="e1_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="3000.00" shape="1420.40,4348.09 1301.07,3258.45 1264.79,2911.67 850.91,1876.21 799.17,1805.45 740.06,1729.80 693.41,1671.41 646.55,1612.57 596.28,1547.22 587.98,1531.87"/>
+        <lane id="e1_1" index="1" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="3000.00" shape="1423.58,4347.75 1304.25,3258.11 1267.93,2910.89 853.73,1874.65 801.73,1803.53 742.58,1727.82 695.91,1669.41 649.07,1610.59 598.98,1545.48 590.80,1530.35"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="e2" from="j3" to="j2" priority="9" type="highway.motorway_link" spreadType="center" length="250.00" shape="756.00,1716.33 607.88,1538.40 583.64,1520.47">
+        <lane id="e2_0" index="0" allow="private emergency authority army vip passenger hov taxi bus coach delivery truck trailer motorcycle evehicle custom1 custom2" speed="31.29" length="250.00" shape="756.00,1716.33 607.88,1538.40 593.65,1527.88" changeLeft="authority" changeRight="authority"/>
+        <param key="ref" value="M25"/>
+    </edge>
+    <edge id="e3" from="j2" to="j4" priority="14" type="highway.motorway" spreadType="center" length="200.00">
+        <lane id="e3_0" index="0" speed="31.29" length="200.00" acceleration="1" shape="583.97,1527.21 483.66,1360.90"/>
+        <lane id="e3_1" index="1" speed="31.29" length="200.00" acceleration="1" shape="586.71,1525.56 486.40,1359.24" changeLeft="authority"/>
+        <lane id="e3_2" index="2" speed="31.29" length="200.00" acceleration="1" shape="589.45,1523.90 489.14,1357.59" changeLeft="authority" changeRight="authority"/>
+    </edge>
+    <edge id="e4" from="j4" to="J0" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="e4_0" index="0" speed="31.29" length="647.00" shape="482.20,1354.20 257.19,747.59"/>
+        <lane id="e4_1" index="1" speed="31.29" length="647.00" shape="485.20,1353.08 260.19,746.47"/>
+    </edge>
+    <edge id="e5" from="J0" to="j5" priority="14" type="highway.motorway" spreadType="center">
+        <lane id="e5_0" index="0" speed="31.29" length="790.28" shape="257.08,747.29 -1.51,0.52"/>
+        <lane id="e5_1" index="1" speed="31.29" length="790.28" shape="260.11,746.25 1.51,-0.52"/>
+    </edge>
+
+    <junction id="J0" type="priority" x="258.64" y="746.90" incLanes="e4_0 e4_1" intLanes=":J0_0_0 :J0_0_1" shape="255.69,748.14 261.69,745.92 261.62,745.72 255.57,747.82">
+        <request index="0" response="00" foes="00" cont="0"/>
+        <request index="1" response="00" foes="00" cont="0"/>
+    </junction>
+    <junction id="j1" type="dead_end" x="1421.99" y="4347.92" incLanes="" intLanes="" shape="1425.17,4347.57 1418.81,4348.27"/>
+    <junction id="j2" type="priority" x="583.64" y="1520.47" incLanes="e1_0 e1_1 e2_0" intLanes=":j2_0_0 :j2_0_1 :j2_2_0" shape="586.58,1532.63 592.21,1529.59 592.70,1529.16 594.60,1526.59 593.00,1525.49 592.43,1525.09 591.93,1524.63 591.42,1524.00 590.82,1523.08 582.60,1528.04 584.01,1529.79 584.63,1530.31 585.25,1530.83 585.89,1531.54">
+        <request index="0" response="000" foes="000" cont="0"/>
+        <request index="1" response="000" foes="000" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="j3" type="dead_end" x="756.00" y="1716.33" incLanes="" intLanes="" shape="757.23,1715.31 754.77,1717.35"/>
+    <junction id="j4" type="priority" x="484.79" y="1356.57" incLanes="e3_0 e3_1 e3_2" intLanes=":j4_0_0 :j4_0_1 :j4_0_2" shape="482.29,1361.72 490.51,1356.77 489.09,1355.18 488.43,1354.73 487.80,1354.27 487.23,1353.60 486.70,1352.53 480.70,1354.75 481.26,1357.37 481.27,1358.35 481.34,1359.30 481.62,1360.38">
+        <request index="0" response="010" foes="010" cont="0"/>
+        <request index="1" response="000" foes="001" cont="0"/>
+        <request index="2" response="000" foes="000" cont="0"/>
+    </junction>
+    <junction id="j5" type="dead_end" x="0.00" y="0.00" incLanes="e5_0 e5_1" intLanes="" shape="-3.02,1.05 3.02,-1.05"/>
+
+    <connection from="e1" to="e3" fromLane="0" toLane="0" via=":j2_0_0" dir="s" state="M"/>
+    <connection from="e1" to="e3" fromLane="1" toLane="1" via=":j2_0_1" dir="s" state="M"/>
+    <connection from="e2" to="e3" fromLane="0" toLane="2" via=":j2_2_0" dir="s" state="M"/>
+    <connection from="e3" to="e4" fromLane="0" toLane="0" via=":j4_0_0" dir="s" state="m"/>
+    <connection from="e3" to="e4" fromLane="1" toLane="0" keepClear="0" via=":j4_0_1" dir="s" state="M"/>
+    <connection from="e3" to="e4" fromLane="2" toLane="1" keepClear="0" via=":j4_0_2" dir="s" state="M"/>
+    <connection from="e4" to="e5" fromLane="0" toLane="0" via=":J0_0_0" dir="s" state="M"/>
+    <connection from="e4" to="e5" fromLane="1" toLane="1" via=":J0_0_1" dir="s" state="M"/>
+
+    <connection from=":J0_0" to="e5" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":J0_0" to="e5" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":j2_0" to="e3" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":j2_0" to="e3" fromLane="1" toLane="1" dir="s" state="M"/>
+    <connection from=":j2_2" to="e3" fromLane="0" toLane="2" dir="s" state="M"/>
+    <connection from=":j4_0" to="e4" fromLane="0" toLane="0" dir="s" state="M"/>
+    <connection from=":j4_0" to="e4" fromLane="1" toLane="0" dir="s" state="M"/>
+    <connection from=":j4_0" to="e4" fromLane="2" toLane="1" dir="s" state="M"/>
+
+</net>

@@ -1,0 +1,101 @@
+<additional>
+
+    <inductionLoop id="1" lane="E2_0" pos="0" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+
+    <inductionLoop id="c1_0" lane="E1_0" pos="600" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="c1_1" lane="E1_1" pos="600" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+     <inductionLoop id="E2_0" lane="E2_0" pos="0" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+    <inductionLoop id="E2_1" lane="E2_0" pos="500" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+    <inductionLoop id="c2_0" lane="E1_0" pos="800" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="c2_1" lane="E1_1" pos="800" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+    <inductionLoop id="c3_0" lane="E1_0" pos="1000" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="c3_1" lane="E1_1" pos="1000" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+        <inductionLoop id="c4_0" lane="E1_0" pos="1200" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="c4_1" lane="E1_1" pos="1200" freq="1" file="output_E2.xml" friendlyPos="1"/>
+  
+
+    <inductionLoop id="c5_0" lane="E1_0" pos="1400" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   <inductionLoop id="c5_1" lane="E1_1" pos="1400" freq="1" file="output_E2.xml" friendlyPos="1"/>
+
+
+       <inductionLoop id="c6_0" lane="E2_0" pos="100" freq="1" file="output_E2.xml" friendlyPos="1"/>
+   
+
+
+ <laneAreaDetector id="1" lane="E1_0" pos="400" endPos="600" friendlyPos="1" freq="30" file="output_E2.xml"/>
+ <laneAreaDetector id="2" lane="E1_1" pos="400" endPos="600" friendlyPos="1" freq="30" file="output_E2.xml"/>
+
+ 			   
+ <laneAreaDetector id="4" lane="E1_0" pos="996" endPos="1496" friendlyPos="1" freq="30" file="output_E2.xml"/>
+ <laneAreaDetector id="5" lane="E1_1" pos="996" endPos="1496" friendlyPos="1" freq="30" file="output_E2.xml"/>
+
+
+
+
+   <entryExitDetector id="c1" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E1_0" pos="500" friendlyPos="1"/>
+      <detEntry lane="E1_1" pos="500" friendlyPos="1"/>
+
+      <detExit lane="E1_0" pos="700" friendlyPos="1"/>
+      <detExit lane="E1_1" pos="700" friendlyPos="1"/>
+    
+   </entryExitDetector>
+       <entryExitDetector id="c2" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E1_0" pos="700" friendlyPos="1"/>
+      <detEntry lane="E1_1" pos="700" friendlyPos="1"/>
+
+      <detExit lane="E1_0" pos="900" friendlyPos="1"/>
+      <detExit lane="E1_1" pos="900" friendlyPos="1"/>
+
+   </entryExitDetector>
+           <entryExitDetector id="c3" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E1_0" pos="900" friendlyPos="1"/>
+      <detEntry lane="E1_1" pos="900" friendlyPos="1"/>
+
+      <detExit lane="E1_0" pos="1100" friendlyPos="1"/>
+      <detExit lane="E1_1" pos="1100" friendlyPos="1"/>
+
+   </entryExitDetector>
+               <entryExitDetector id="c4" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E1_0" pos="1100" friendlyPos="1"/>
+      <detEntry lane="E1_1" pos="1100" friendlyPos="1"/>
+
+      <detExit lane="E1_0" pos="1300" friendlyPos="1"/>
+      <detExit lane="E1_1" pos="1300" friendlyPos="1"/>
+
+   </entryExitDetector>
+                   <entryExitDetector id="c5" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E1_0" pos="1300" friendlyPos="1"/>
+      <detEntry lane="E1_1" pos="1300" friendlyPos="1"/>
+
+      <detExit lane="E1_0" pos="1500" friendlyPos="1"/>
+      <detExit lane="E1_1" pos="1500" friendlyPos="1"/>
+
+   </entryExitDetector>
+
+    <entryExitDetector id="c6" period="1" file="output_E2.xml"
+   timeThreshold="1" speedThreshold="3.6">
+      <detEntry lane="E2_0" pos="0" friendlyPos="1"/>
+
+
+      <detExit lane="E2_0" pos="200" friendlyPos="1"/>
+
+
+   </entryExitDetector>
+
+</additional>
