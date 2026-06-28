@@ -1,6 +1,14 @@
-import os
+from experiments.train_baseline_agents import train
 
-from RL_torch import main
-if __name__ == '__main__':
-    current_directory = os.getcwd()
-    main('TD3','Test',current_directory,False)
+
+class Args:
+    method = "td3"
+    scenario = "m25_on_ramp"
+    episodes = 300
+    seed = 0
+    save_interval = 50
+    output_dir = "outputs/baselines"
+
+
+if __name__ == "__main__":
+    train(Args())

@@ -55,6 +55,5 @@ parser.add_argument('--sigma', default=1, type=float)
 parser.add_argument('--warmup', default=100, type=int, help='time without training but only filling the replay memory')
 
 parser.add_argument('--PolicyUp', type=int, default=500)
-args = parser.parse_args()
+args, _unknown_args = parser.parse_known_args()
 device = 'cuda' if torch.cuda.is_available() else 'cpu'
-

@@ -281,9 +281,9 @@ class TD3():
                 self.writer.add_scalar('Loss/actor_loss', actor_loss, global_step=self.num_actor_update_iteration)
 
                 # soft update three target_network
-                soft_update(self.actor, self.actor_target, args.tau)
-                soft_update(self.critic_1, self.critic_1_target, args.tau)
-                soft_update(self.critic_2, self.critic_2_target, args.tau)
+                soft_update(self.actor_target, self.actor, args.tau)
+                soft_update(self.critic_1_target, self.critic_1, args.tau)
+                soft_update(self.critic_2_target, self.critic_2, args.tau)
 
 
                 self.num_actor_update_iteration += 1

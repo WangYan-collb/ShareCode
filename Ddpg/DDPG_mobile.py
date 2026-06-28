@@ -261,8 +261,8 @@ class DDPG(object):
             self.actor_optimizer.step()
 
             # Update the frozen target models
-            soft_update(self.critic, self.critic_target, args.tau)
-            soft_update(self.actor, self.actor_target, args.tau)
+            soft_update(self.critic_target, self.critic, args.tau)
+            soft_update(self.actor_target, self.actor, args.tau)
 
             self.num_actor_update_iteration += 1
             self.num_critic_update_iteration += 1

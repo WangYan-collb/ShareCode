@@ -7,6 +7,7 @@ This project keeps the original source layout to remain compatible with the exis
 - `PPO/train_modify.py`: train the primary PPO-Transformer-MVSL controller.
 - `PPO/test.py`: evaluate a trained PPO checkpoint.
 - `experiments/run_paper_experiments.py`: run paper-style batches for CAV penetration, longitudinal gap, lane-count, and baseline comparisons.
+- `experiments/train_baseline_agents.py`: train DDPG and TD3 comparison agents on the same MVSL environment.
 
 ## Core Control Modules
 
@@ -27,6 +28,7 @@ This project keeps the original source layout to remain compatible with the exis
 
 - `experiments/paper_experiments.py`: paper-derived experiment definitions.
 - `experiments/run_paper_experiments.py`: dry-run and evaluation runner for paper-style cases.
+- `experiments/agent_adapters.py`: checkpoint loading and deterministic action adapters for PPO, DDPG, and TD3.
 - `evaluation/metrics.py`: experiment result aggregation and CSV writing.
 
 ## Comparison Algorithms

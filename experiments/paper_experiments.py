@@ -3,7 +3,7 @@
 The paper evaluates:
 - Scenario 1: M25 on-ramp merging bottleneck.
 - Scenario 2: lane-reduction bottleneck.
-- Baselines: No VSL, TD3-MVSL, PPO-MVSL, PPO-Transformer-MVSL.
+- Baselines: No VSL, DDPG-MVSL, TD3-MVSL, PPO-Transformer-MVSL.
 - Reference CAV penetration: 30%.
 - CAV sensitivity: 20% to 80%.
 - Longitudinal search gap sensitivity: 5, 10, 15, 20, 25, 30 m.
@@ -61,8 +61,8 @@ LANE_REDUCTION = ScenarioConfig(
 
 CONTROL_METHODS = [
     "no_vsl",
+    "ddpg_mvsl",
     "td3_mvsl",
-    "ppo_mvsl",
     "ppo_transformer_mvsl",
 ]
 

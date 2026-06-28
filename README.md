@@ -150,6 +150,29 @@ outputs/PPO_preTrained/
 
 Each episode randomizes CAV penetration rate and traffic demand to improve policy robustness.
 
+## Train DDPG And TD3 Baselines
+
+DDPG and TD3 use the same MVSL action definition and SUMO environment as PPO. They use the latest traffic observation vector as the actor input, while PPO-Transformer uses the full state sequence.
+
+Train DDPG:
+
+```bash
+python experiments/train_baseline_agents.py --method ddpg --scenario m25_on_ramp --episodes 300
+```
+
+Train TD3:
+
+```bash
+python experiments/train_baseline_agents.py --method td3 --scenario m25_on_ramp --episodes 300
+```
+
+Checkpoints are saved under:
+
+```text
+outputs/baselines/DDPG/
+outputs/baselines/TD3/
+```
+
 ## Test PPO
 
 In PyCharm, run `PPO/test.py`.
@@ -187,7 +210,7 @@ The experiment settings follow the paper:
 
 - Scenario 1: M25 on-ramp merging bottleneck;
 - Scenario 2: temporary lane-reduction bottleneck;
-- baselines: No VSL, TD3-MVSL, PPO-MVSL, PPO-Transformer-MVSL;
+- baselines: No VSL, DDPG-MVSL, TD3-MVSL, PPO-Transformer-MVSL;
 - CAV penetration sensitivity: 20%, 30%, 40%, 50%, 60%, 70%, 80%;
 - longitudinal search-gap sensitivity: 5, 10, 15, 20, 25, 30 m;
 - lane-number sensitivity: three-lane, four-lane, and five-lane settings.
@@ -213,6 +236,17 @@ Run actual evaluation with a trained PPO checkpoint:
 ```bash
 python experiments/run_paper_experiments.py --experiment cav_penetration --checkpoint outputs/PPO_preTrained/SUMO_ENVIRONMENT_NEW_plus/PPO_SUMO_ENVIRONMENT_NEW_plus_0_1.pth
 ```
+
+Run two-scenario model comparison with independent PPO, DDPG, and TD3 checkpoints:
+
+```bash
+python experiments/run_paper_experiments.py --experiment two_bottleneck_baselines ^
+  --ppo-checkpoint outputs/PPO_preTrained/SUMO_ENVIRONMENT_NEW_plus/PPO_SUMO_ENVIRONMENT_NEW_plus_0_1.pth ^
+  --ddpg-checkpoint outputs/baselines/DDPG/m25_on_ramp/seed_0_final ^
+  --td3-checkpoint outputs/baselines/TD3/m25_on_ramp/seed_0_final
+```
+
+Use `^` for line continuation in Windows `cmd`. In PowerShell, use backticks instead.
 
 Results are appended to:
 

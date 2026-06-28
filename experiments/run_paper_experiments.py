@@ -40,31 +40,11 @@ def configure_env(env, scenario):
     env.lane_count = scenario.lane_count
 
 
-def load_agent(env, checkpoint):
-    from ppo_beta_transformer import PPO
-
-    state_dim = len(env.observation_space.sample())
-    action_dim = len(env.action_space.sample())
-    agent = PPO(
-        state_dim,
-        action_dim,
-        lr_actor=0.0002,
-        lr_critic=0.001,
-        gamma=0.98,
-        K_epochs=80,
-        eps_clip=0.2,
-        has_continuous_action_space=True,
-        action_std_init=1e-7,
-    )
-    if checkpoint:
-        agent.load(checkpoint)
-    return agent
-
-
-def run_case(case, checkpoint, max_steps=None):
+def run_case(case, checkpoint_paths, max_steps=None):
     import numpy as np
     import torch
     from SUMO_ENVIRONMENT.sumo_env_two_actions import SumoEnv
+    from experiments.agent_adapters import build_eval_agent
 
     random.seed(case.seed)
     np.random.seed(case.seed)
@@ -72,7 +52,9 @@ def run_case(case, checkpoint, max_steps=None):
 
     env = SumoEnv()
     configure_env(env, case.scenario)
-    agent = load_agent(env, checkpoint)
+    agent = None
+    if case.control_method != "no_vsl":
+        agent = build_eval_agent(env, case.control_method, checkpoint_paths)
     max_ep_len = int(env.sim_length) if max_steps is None else max_steps
 
     rewards = []
@@ -84,10 +66,8 @@ def run_case(case, checkpoint, max_steps=None):
                 action = np.array([1.0, 0.5, 0.0, 1.0], dtype=np.float32)
                 env.disable_mvsl_control = True
             else:
-                if checkpoint is None:
-                    raise ValueError("A trained checkpoint is required for controlled evaluation cases.")
                 env.disable_mvsl_control = False
-                action = agent.select_action(state, deterministic=True, store=False)
+                action = agent.select_action(state)
             state, reward, done, info = env.step(action, case.control_method, True)
             rewards.append(float(reward))
             infos.append(info)
@@ -106,7 +86,10 @@ def main():
         choices=["cav_penetration", "longitudinal_gap", "lane_count_gap", "two_bottleneck_baselines"],
         required=True,
     )
-    parser.add_argument("--checkpoint", default="")
+    parser.add_argument("--checkpoint", default="", help="Backward-compatible alias for --ppo-checkpoint.")
+    parser.add_argument("--ppo-checkpoint", default="")
+    parser.add_argument("--ddpg-checkpoint", default="")
+    parser.add_argument("--td3-checkpoint", default="")
     parser.add_argument("--seeds", default="0,1,2,3,4")
     parser.add_argument("--max-steps", type=int, default=None)
     parser.add_argument("--output", default="outputs/evaluation/paper_experiments.csv")
@@ -122,10 +105,15 @@ def main():
         print(f"Total cases: {len(cases)}")
         return
 
-    checkpoint = Path(args.checkpoint) if args.checkpoint else None
+    ppo_checkpoint = args.ppo_checkpoint or args.checkpoint
+    checkpoint_paths = {
+        "ppo": Path(ppo_checkpoint) if ppo_checkpoint else None,
+        "ddpg": Path(args.ddpg_checkpoint) if args.ddpg_checkpoint else None,
+        "td3": Path(args.td3_checkpoint) if args.td3_checkpoint else None,
+    }
     for case in cases:
         print(f"Running {case.name}")
-        summary = run_case(case, checkpoint, args.max_steps)
+        summary = run_case(case, checkpoint_paths, args.max_steps)
         append_summary_csv(args.output, summary)
         print(summary)
 
