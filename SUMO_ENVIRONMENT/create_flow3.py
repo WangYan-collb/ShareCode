@@ -26,10 +26,14 @@ def writenewtrips(main_mean_flow, main_std_dev, ramp_mean_flow, ramp_std_dev, te
         main_f.append(main_flow)
         ramp_f.append(ramp_flow)
 
-    # 按照比例分配流量
+    # Paper-style fleet composition:
+    # passenger-car-type vehicles account for 80% of demand, truck-type HDV3
+    # accounts for 20%, and the CAV penetration rate is applied inside the
+    # passenger-car portion. Remaining passenger cars are split between HDV1
+    # and HDV2.
     cav_ratio = cav
-    hdv_ratio = 1-cav
-    hdv_sub_ratios = [0.4, 0.4, 0.2]
+    passenger_ratio = 0.8
+    truck_ratio = 0.2
 
     total_flow = []
     cav_flow = []
@@ -37,14 +41,16 @@ def writenewtrips(main_mean_flow, main_std_dev, ramp_mean_flow, ramp_std_dev, te
     ramp_hdv_flows = []
 
     for flow in main_f:
-        cav_flow.append(int(flow * cav_ratio))
-        hdv_flow = int(flow * hdv_ratio)
-        hdv_flows.append([int(hdv_flow * r) for r in hdv_sub_ratios])
+        cav_flow.append(int(flow * passenger_ratio * cav_ratio))
+        hdv_passenger_flow = int(flow * passenger_ratio * (1 - cav_ratio))
+        truck_flow = int(flow * truck_ratio)
+        hdv_flows.append([int(hdv_passenger_flow * 0.5), int(hdv_passenger_flow * 0.5), truck_flow])
         total_flow.append(flow)
 
     for flow in ramp_f:
-        ramp_hdv_flow = int(flow * hdv_ratio)
-        ramp_hdv_flows.append([int(ramp_hdv_flow * r) for r in hdv_sub_ratios])
+        ramp_hdv_passenger_flow = int(flow * passenger_ratio * (1 - cav_ratio))
+        ramp_truck_flow = int(flow * truck_ratio)
+        ramp_hdv_flows.append([int(ramp_hdv_passenger_flow * 0.5), int(ramp_hdv_passenger_flow * 0.5), ramp_truck_flow])
 
     # 打印结果
     print("Main Flow:", main_f)

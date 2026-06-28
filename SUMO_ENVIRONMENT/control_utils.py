@@ -98,3 +98,22 @@ def map_mvsl_action(
         control_end_m=float(control_end_m),
         time_headway_s=time_headway_s,
     )
+
+
+def raw_gap_action_for_target(
+    target_gap_m,
+    reference_speed_mps,
+    min_time_headway_s=1.2,
+    max_time_headway_s=2.0,
+    standstill_gap_m=2.0,
+    vehicle_length_m=4.5,
+):
+    """Approximate normalized gap action for a target meter gap.
+
+    This is useful for paper-style sensitivity tests where the longitudinal
+    search gap is fixed to candidates such as 5, 10, 15, 20, 25, and 30 m.
+    """
+    if reference_speed_mps <= 0:
+        return 0.0
+    headway = (target_gap_m - standstill_gap_m - vehicle_length_m) / reference_speed_mps
+    return float(np.clip((headway - min_time_headway_s) / (max_time_headway_s - min_time_headway_s), 0.0, 1.0))

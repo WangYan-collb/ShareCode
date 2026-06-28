@@ -60,6 +60,7 @@ class SumoEnv(Env):
         self.bottleneck_lane = 6  # 或者6
         self.ramp_lane = 2
         self.down_stream_lane = 5
+        self.formation_feature_dim = 8
         continuous_obs_spaces = [Box(low=0, high=1, dtype=np.float32) for _ in range(self.bottleneck_lane)]
         for _ in range(self.ramp_lane):
             continuous_obs_spaces.append(Box(low=0, high=1, dtype=np.float32))
@@ -70,6 +71,11 @@ class SumoEnv(Env):
         # 假设位置信息的范围是 0 到最大值，最大值可以根据实际情况调整
         for _ in range(self.control_lane):
             continuous_obs_spaces.append(Box(low=0, high=10000, dtype=np.float32))
+        # Formation feedback features:
+        # speed limit, target gap, control start, control end, active flag,
+        # CAV coverage, fallback flag, selected CAV count ratio.
+        for _ in range(self.formation_feature_dim):
+            continuous_obs_spaces.append(Box(low=0, high=1, dtype=np.float32))
 
         # 定义 observation_space
         self.observation_space = spaces.Tuple(tuple(continuous_obs_spaces))
@@ -83,6 +89,7 @@ class SumoEnv(Env):
         self.observation_dim = len(self.observation_space.sample())
         print(self.observation_dim)
         self.state = np.zeros(self.observation_dim)  # 三维 瓶颈区密度 刹车次数 是否拥堵
+        self.formation_feature_start = self.observation_dim - self.formation_feature_dim
 
         self.vmax = 110
         self.minSpeed = 60
@@ -98,6 +105,16 @@ class SumoEnv(Env):
             persistence_steps=2,
         )
         self.controlled_vehicles = set()
+        self.last_formation_feedback = {
+            "control_active": 0.0,
+            "coverage_ratio": 0.0,
+            "fallback_used": 0.0,
+            "selected_cav_count_ratio": 0.0,
+            "speed_limit_ratio": 0.0,
+            "target_gap_ratio": 0.0,
+            "control_start_ratio": 0.0,
+            "control_end_ratio": 0.0,
+        }
 
         # 设置仿真的长度
         self.simulation_time = 3600  # 仿真时长 3600
@@ -130,11 +147,44 @@ class SumoEnv(Env):
         self.cvs_seg_time = []
         self.emissions_over_time = []
         self.randomize_training_demand = True
+        self.test_cav_penetration = 0.3
+        self.test_main_flow = None
+        self.test_ramp_flow = None
+        self.fixed_target_gap_m = None
+        self.scenario_name = "m25_on_ramp"
+        self.disable_mvsl_control = False
         self.cav_penetration_range = (0.1, 0.8)
         self.main_flow_base = np.array([4000, 5000, 5500, 5000, 4500, 4000], dtype=float)
         self.ramp_flow_base = np.array([2450, 2500, 2750, 3000, 2500, 2000], dtype=float)
         for i in range(len(all_segments)):
             self.cvs_seg_time.append([])
+
+    def _write_formation_feedback(self, mvsl_action, mv, control_active):
+        coverage_ratio = float(np.clip(mv.coverage_ratio, 0.0, 1.0))
+        selected_count_ratio = float(np.clip(len(mv.cav_id) / max(float(mv.lane_number), 1.0), 0.0, 1.0))
+        feedback = {
+            "speed_limit_ratio": float(np.clip(mvsl_action.speed_limit_kmh / max(self.vmax, 1), 0.0, 1.0)),
+            "target_gap_ratio": float(np.clip(mvsl_action.target_gap_m / 100.0, 0.0, 1.0)),
+            "control_start_ratio": float(np.clip(mvsl_action.control_start_m / max(self.max_output, 1), 0.0, 1.0)),
+            "control_end_ratio": float(np.clip(mvsl_action.control_end_m / max(self.max_output, 1), 0.0, 1.0)),
+            "control_active": 1.0 if control_active else 0.0,
+            "coverage_ratio": coverage_ratio,
+            "fallback_used": 1.0 if mv.fallback_used else 0.0,
+            "selected_cav_count_ratio": selected_count_ratio,
+        }
+        self.last_formation_feedback = feedback
+        values = [
+            feedback["speed_limit_ratio"],
+            feedback["target_gap_ratio"],
+            feedback["control_start_ratio"],
+            feedback["control_end_ratio"],
+            feedback["control_active"],
+            feedback["coverage_ratio"],
+            feedback["fallback_used"],
+            feedback["selected_cav_count_ratio"],
+        ]
+        self.state[self.formation_feature_start:self.formation_feature_start + self.formation_feature_dim] = values
+        return feedback
 
     def step(self, action,  file1, test):
         flag = 0
@@ -168,6 +218,8 @@ class SumoEnv(Env):
 
 
         mvsl_action = map_mvsl_action(action, reference_speed_mps=self.last_reference_speed_mps)
+        if self.fixed_target_gap_m is not None:
+            mvsl_action.target_gap_m = float(self.fixed_target_gap_m)
         self.speed_limit = mvsl_action.speed_limit_kmh
         speed_new = self.speed_limit / 3.6  # 转换为m/s
         speed_new = np.around(speed_new, 3)
@@ -306,6 +358,8 @@ class SumoEnv(Env):
                 tit=current_tit,
                 tet=current_tet,
             )
+            if self.disable_mvsl_control:
+                control_active = False
 
             if control_active:
                 print("当前路段出现拥堵--------------")
@@ -334,6 +388,13 @@ class SumoEnv(Env):
                     except traci.TraCIException:
                         vehicles.remove(veh_name)
                         self.controlled_vehicles.discard(veh_name)
+
+            formation_feedback = self._write_formation_feedback(mvsl_action, mv, control_active)
+            if control_active and reward_sequence:
+                formation_reward = 0.10 * formation_feedback["coverage_ratio"]
+                if formation_feedback["fallback_used"]:
+                    formation_reward -= 0.05
+                reward_sequence[-1] += formation_reward
 
             print(mv.controlled_position)
             for i in range(self.bottleneck_lane + self.ramp_lane + self.down_stream_lane + 1,
@@ -429,6 +490,7 @@ class SumoEnv(Env):
             "target_gap_m": mvsl_action.target_gap_m,
             "control_start_m": mapped_value,
             "control_end_m": end_value,
+            "formation_feedback": self.last_formation_feedback,
         }
 
         reward_value_array = np.sum(np.array(reward_sequence))
@@ -450,6 +512,17 @@ class SumoEnv(Env):
         self.last_reference_speed_mps = 30.0
         self.congestion_detector.reset()
         self.controlled_vehicles.clear()
+        self.last_formation_feedback = {
+            "control_active": 0.0,
+            "coverage_ratio": 0.0,
+            "fallback_used": 0.0,
+            "selected_cav_count_ratio": 0.0,
+            "speed_limit_ratio": 0.0,
+            "target_gap_ratio": 0.0,
+            "control_start_ratio": 0.0,
+            "control_end_ratio": 0.0,
+        }
+        self.state[self.formation_feature_start:self.formation_feature_start + self.formation_feature_dim] = 0
         self.Depart_end = 10
         self.step_num = 1
         self.sim_length = self.simulation_time / self.aggregation_time
@@ -464,13 +537,13 @@ class SumoEnv(Env):
             cav_penetration = float(np.random.uniform(*self.cav_penetration_range))
             main_scale = float(np.random.uniform(0.85, 1.15))
             ramp_scale = float(np.random.uniform(0.85, 1.20))
+            main_flow = np.maximum(self.main_flow_base * main_scale, 1).astype(int).tolist()
+            ramp_flow = np.maximum(self.ramp_flow_base * ramp_scale, 1).astype(int).tolist()
         else:
-            cav_penetration = 0.5
-            main_scale = 1.0
-            ramp_scale = 1.0
+            cav_penetration = float(self.test_cav_penetration)
+            main_flow = list(self.test_main_flow) if self.test_main_flow is not None else self.main_flow_base.astype(int).tolist()
+            ramp_flow = list(self.test_ramp_flow) if self.test_ramp_flow is not None else self.ramp_flow_base.astype(int).tolist()
 
-        main_flow = np.maximum(self.main_flow_base * main_scale, 1).astype(int).tolist()
-        ramp_flow = np.maximum(self.ramp_flow_base * ramp_scale, 1).astype(int).tolist()
         writenewtrips(main_flow, 154.24640151702852, ramp_flow, 182.98711898460425, 6, cav_penetration)
 
         traci.start(sumoCmd)

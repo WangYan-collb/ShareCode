@@ -139,13 +139,43 @@ They are not deleted, but the recommended main research path is PPO with Transfo
 
 ## Experiment Modules
 
-The cleaned project supports three experiment directions:
+The experiment settings follow the paper:
 
-- different CAV penetration rates;
-- different longitudinal search-gap/headway settings;
-- different lane-count scenarios.
+- Scenario 1: M25 on-ramp merging bottleneck;
+- Scenario 2: temporary lane-reduction bottleneck;
+- baselines: No VSL, TD3-MVSL, PPO-MVSL, PPO-Transformer-MVSL;
+- CAV penetration sensitivity: 20%, 30%, 40%, 50%, 60%, 70%, 80%;
+- longitudinal search-gap sensitivity: 5, 10, 15, 20, 25, 30 m;
+- lane-number sensitivity: three-lane, four-lane, and five-lane settings.
 
-These can be configured through environment parameters and SUMO configuration files.
+The paper-style configs are in:
+
+```text
+experiments/paper_experiments.py
+```
+
+Run a dry preview in PyCharm or terminal:
+
+```bash
+python experiments/run_paper_experiments.py --experiment cav_penetration --dry-run
+python experiments/run_paper_experiments.py --experiment longitudinal_gap --dry-run
+python experiments/run_paper_experiments.py --experiment lane_count_gap --dry-run
+python experiments/run_paper_experiments.py --experiment two_bottleneck_baselines --dry-run
+```
+
+Run actual evaluation with a trained PPO checkpoint:
+
+```bash
+python experiments/run_paper_experiments.py --experiment cav_penetration --checkpoint outputs/PPO_preTrained/SUMO_ENVIRONMENT_NEW_plus/PPO_SUMO_ENVIRONMENT_NEW_plus_0_1.pth
+```
+
+Results are appended to:
+
+```text
+outputs/evaluation/paper_experiments.csv
+```
+
+Note: Scenario 2 is defined in the experiment config. To fully reproduce the paper's lane-reduction scenario, place the lane-reduction SUMO network and `.sumocfg` files in `configuration/` and map the scenario to that config.
 
 ## Generated Files
 
