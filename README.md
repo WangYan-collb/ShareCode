@@ -55,6 +55,8 @@ The environment does not apply speed control at every DRL step. `CongestionDetec
 
 `SUMO_ENVIRONMENT/moving_bottleneck.py` searches for CAVs inside the control zone by lane. It tries to form a cross-lane moving bottleneck with reasonable longitudinal spacing. If CAV coverage is insufficient, it falls back to controlling all available CAVs in the control zone instead of failing silently.
 
+The moving-bottleneck construction result is fed back into the next state. This lets the DRL agent learn whether the selected longitudinal search gap and control zone produced an effective CAV formation. The added state feedback includes normalized speed limit, target gap, control-zone start/end, control activation, CAV coverage ratio, fallback flag, and selected-CAV count ratio.
+
 The environment returns control diagnostics in `info`:
 
 - `control_active`
@@ -65,6 +67,7 @@ The environment returns control diagnostics in `info`:
 - `target_gap_m`
 - `control_start_m`
 - `control_end_m`
+- `formation_feedback`
 
 ## Windows And PyCharm Setup
 

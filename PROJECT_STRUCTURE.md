@@ -1,0 +1,60 @@
+# Project Structure And Naming Guide
+
+This project keeps the original source layout to remain compatible with the existing PyCharm run configuration and Python imports. The old duplicated project folders have been removed. The root-level folders are now the canonical project.
+
+## Main Entry Points
+
+- `PPO/train_modify.py`: train the primary PPO-Transformer-MVSL controller.
+- `PPO/test.py`: evaluate a trained PPO checkpoint.
+- `experiments/run_paper_experiments.py`: run paper-style batches for CAV penetration, longitudinal gap, lane-count, and baseline comparisons.
+
+## Core Control Modules
+
+- `PPO/PPO_clipped.py`: primary PPO implementation. Despite the legacy filename, this now contains the Transformer + Beta-distribution continuous PPO.
+- `SUMO_ENVIRONMENT/sumo_env_two_actions.py`: primary SUMO environment for MVSL control.
+- `SUMO_ENVIRONMENT/control_utils.py`: action mapping, congestion detection, and helper functions.
+- `SUMO_ENVIRONMENT/moving_bottleneck.py`: proactive CAV moving-bottleneck formation and fallback control logic.
+- `SUMO_ENVIRONMENT/create_flow3.py`: mixed traffic route generation using the paper-style fleet composition.
+
+## Experiment Modules
+
+- `experiments/paper_experiments.py`: paper-derived experiment definitions.
+- `evaluation/metrics.py`: experiment result aggregation and CSV writing.
+
+## Comparison Algorithms
+
+- `Ddpg/`: DDPG comparison algorithm retained from the original project.
+- `TD3/`: TD3 comparison algorithm retained from the original project.
+- `PPO/NOVSL.py` and `SUMO_ENVIRONMENT/NO_VSL.py`: no-control baseline references.
+
+## Naming Policy
+
+The current folder names are kept to avoid breaking existing imports and PyCharm configurations. New files use descriptive snake_case names:
+
+- `control_utils.py`
+- `paper_experiments.py`
+- `run_paper_experiments.py`
+- `metrics.py`
+
+Generated files should not be committed. Training and evaluation outputs belong under:
+
+```text
+outputs/
+```
+
+Ignored generated files include logs, CSV files, Excel files, model checkpoints, SUMO detector outputs, and PyCharm metadata.
+
+## State Feedback Added For Moving Bottleneck Learning
+
+The environment state now includes moving-bottleneck formation feedback so the DRL agent can learn whether its selected action produced an effective CAV control formation. The added features are:
+
+- normalized speed limit
+- normalized target longitudinal search gap
+- normalized control-zone start
+- normalized control-zone end
+- control active flag
+- CAV lane coverage ratio
+- fallback-used flag
+- selected-CAV count ratio
+
+This links the action-selected moving-bottleneck geometry to the next observation and reward, allowing PPO to learn which gap and control zone choices are useful under each traffic state.
